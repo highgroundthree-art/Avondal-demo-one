@@ -82,10 +82,9 @@ function returnMail_(d) {
     '<div style="border:2px dashed #f26a1b;border-radius:8px;padding:10px 14px;font-size:20px;letter-spacing:1px;margin:12px 0"><b>Return # ' + esc_(d.rma) + '</b></div>' +
     '<p><b>Order:</b> ' + esc_(d.orderNo) + '<br><b>Reason:</b> ' + esc_(d.reason) +
     (d.review ? '<br><b>Type:</b> Warranty review' : '') +
-    '<br><b>Return label:</b> ' + (d.freeLabel ? 'Free, prepaid label on the way' : 'Return shipping comes out of your refund') + '</p>' +
+    '<br><b>Return terms:</b> ' + (d.freeLabel ? 'Free, prepaid label on the way' : 'You pay return shipping to the shop (11346 W. Buchanan St, Avondale, AZ 85323). A 25% restocking fee applies.') + '</p>' +
     '<p><b>Parts:</b></p><ul>' + items + '</ul>' +
     '<p><b>Next steps:</b></p><ol>' + steps + '</ol>' +
-    '<p style="color:#8a5a10;font-size:12px">Sample return policy. The shop sets the final terms.</p>' +
     '<p>Questions? Reply to this email or call ' + CONFIG.SHOP_PHONE + '.</p>';
   return {
     subject: 'Return ' + d.rma + ' received · ' + CONFIG.SHOP_NAME,
@@ -178,7 +177,7 @@ function returnTicket_(d) {
     ['Vehicle', esc_(d.vehicle || 'not given')],
     ['Reason', esc_(d.reason)],
     ['Damage photo', d.photo ? 'Customer attached one in the chat (not included in the demo)' : 'none'],
-    ['Return label', d.freeLabel ? 'FREE: shop or supplier pays' : 'Deduct return shipping from the refund']
+    ['Return label', d.freeLabel ? 'FREE: shop or supplier pays' : 'Customer pays return shipping. Deduct the 25% restocking fee from the refund']
   ], itemTable_(items, false), [
     'Approve or deny under the shop\'s return policy',
     d.review ? 'Start the warranty claim with ' + CONFIG.SUPPLIER : 'Ask ' + CONFIG.SUPPLIER + ' for a return authorization',

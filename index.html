@@ -94,7 +94,7 @@ section.block{padding:56px 0}
 .contact-panel{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
 @media (max-width:760px){.contact-panel{grid-template-columns:1fr}.contact-panel .btn{flex:1 1 100%}}
 .ryd{background:#111;border:2px solid var(--orange);border-radius:12px;padding:16px;margin-top:14px}
-.ride-h{font-weight:800;letter-spacing:.12em;color:#fff;margin-bottom:10px;font-size:15px}
+.ride-h{font-weight:800;letter-spacing:.12em;color:#fff;margin-bottom:10px;font-size:17px}
 .ride-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .ride-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#ccc;letter-spacing:.04em}
 .ride-grid select{height:46px;border-radius:8px;border:0;padding:0 10px;font-size:15px;background:#fff;color:#111;min-width:0}
@@ -114,6 +114,11 @@ section.block{padding:56px 0}
 .lookup-row{display:flex;gap:8px;margin:8px 0 4px}
 .lookup-row input{flex:1;min-width:0;border:1px solid #c9d3df;border-radius:8px;padding:10px 12px;font-size:15px}
 .lookup small{color:var(--muted)}
+.hl-box{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:14px;border:2px solid #f26a1b;background:#fff8f2}
+.hl-box>div{flex:1 1 300px}
+.hl-box.arriving{border-color:#17653a;background:#effaf3;color:#17653a;font-size:15px}
+.hl-box.sprk{border-color:#d6d0c4;background:#faf8f4}
+.rq h2{margin-top:0}.rq .fgrid{margin-top:10px}.rq .req{color:#b42318}
 .price s.was{font-size:.7em;color:#888;font-weight:500;margin-left:4px}
 .price small.saletag{display:inline-block;background:#c1272d;color:#fff;border-radius:4px;padding:1px 6px;letter-spacing:.04em;margin-top:2px}
 .rides{display:flex;flex-wrap:wrap;gap:10px}
@@ -127,7 +132,7 @@ footer.site a{color:#d8dbe0}
 /* shop */
 .shop-hero{background:var(--ink2);color:#fff;padding:26px 0}
 .shop-hero h1{font-size:34px;margin:0}
-.shop-hero p{margin:4px 0 0;color:#b9bec6}
+.shop-hero p{margin:4px 0 0;color:#e3e6ea;font-weight:700;font-size:17px}
 .searchrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .search{flex:1 1 340px;position:relative}
 .search input{width:100%;height:50px;border-radius:10px;border:0;padding:0 16px 0 46px;font-size:16px}
@@ -547,7 +552,7 @@ footer.site .wrap{display:block}
       <p>With over 35 years experience as a master service technician, Avondale Dirt Bike &amp; ATV will make your machine safe and reliable without breaking the bank.</p>
       <div class="expert">
         <img src="images/site/expert-repair.jpg" alt="Dirt bike and ATV on lifts in the repair shop">
-        <div><h2 class="expert-h">Expert Dirt Bike &amp; ATV Repair and Maintenance Services</h2>
+        <div><h2 class="expert-h">Professional Dirt Bike &amp; ATV Repair and Maintenance Services</h2>
         <p>Accidents happen, whether on the trail or the track. At Avondale Dirt Bike &amp; ATV, we make dirt bike and ATV repairs simple and stress-free. From the moment you arrive, you'll receive an accurate estimate, and our experts will work to get your ride looking and performing like new.</p>
         <a class="btn btn-shop" href="#shop" style="margin-top:6px">Shop Parts</a></div>
       </div>
@@ -627,15 +632,18 @@ footer.site .wrap{display:block}
     </div>
   </section>
   <div class="wrap shop-body">
-    <aside class="cats"><h4>Categories</h4><div id="catList"></div></aside>
+    <aside class="cats"><h4>Parts by Category</h4><div id="catList"></div></aside>
     <div>
       <div class="chipbar" id="chipBar"></div>
       <div class="vehicle-note" id="vehNote" hidden></div>
       <div class="lookup" id="lookup">
-        <b>Not sure which part fits?</b> Look up the part number, then paste it in the search box above.
-        <div class="lookup-row"><input id="luQ" placeholder="e.g. Uni air filter for 2022 Honda CRF450R" autocomplete="off"><button class="btn btn-light" id="luGo" type="button">Look it up</button></div>
+        <b>Not sure which part fits?</b> Ask it the way you would at the counter, for example: <i>&ldquo;Which Uni air filter fits a 2022 Honda CRF450R?&rdquo;</i> You can search this way for any part. Then copy the part number into the search box above.
+        <div class="lookup-row"><input id="luQ" placeholder="Which Uni air filter fits a 2022 Honda CRF450R?" autocomplete="off"><button class="btn btn-light" id="luGo" type="button">Look it up</button></div>
         <small>Opens a Google search in a new tab. Part numbers like <b>NU-4153ST</b> or <b>AF4153</b> both work in our search.</small>
       </div>
+<div class="hl-box arriving"><div><b>More parts arriving daily.</b> New parts are added to the store every day.</div></div>
+      <div class="hl-box ask"><div><b>Looking for something else?</b> Tell us your machine and the part or brand you want, and the shop will email you with price and availability.</div><button class="btn btn-shop" type="button" data-form="else">Request a part</button></div>
+      <div class="hl-box sprk"><div><b>Custom sprockets</b> for most applications, including antique motorcycles. Made to order by a manufacturer in business since 1950. Lead time is 1&ndash;3 weeks (older or rare bikes can take longer). Priced by application. Custom sprockets are never discounted and can&rsquo;t be returned.</div><button class="btn btn-light" type="button" data-form="sprocket">Request a custom sprocket</button></div>
       <div class="results-meta"><span id="count"></span>
         <label>Sort <select id="sort"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name A–Z</option></select></label></div>
       <div class="grid-p" id="grid"></div>
@@ -690,7 +698,7 @@ footer.site .wrap{display:block}
       <li><b>Shop:</b> real J&amp;M parts, photos and retail prices. Search <i>"air filter"</i>, then pick <b>Honda</b> under Make. Point out the fitment flags.</li>
       <li>Hand Dennis the device. He adds two or three parts and opens the cart.</li>
       <li>Show the other way to buy: tap <b>Find a part</b> and type <i>"air filter for my Honda TRX420"</i>. Add a part from the chat.</li>
-      <li>At checkout, show both choices: <b>Ship to my address</b> or <b>Ship to the shop</b> (pickup or install). Dennis gets a ticket either way.</li>
+      <li>At checkout, show both choices: <b>Ship to my address</b> or <b>Ship to the shop</b> (for install). Dennis gets a ticket either way.</li>
       <li><b>Checkout as a customer:</b> he types <b>his real email</b>. Use "Fill demo details" for the rest. The order ships straight to the customer.</li>
       <li>On the confirmation page, walk through what happens behind the scenes and the human review step.</li>
       <li>Have him open his inbox. The real receipt arrives from the shop's Gmail.</li>
@@ -741,6 +749,7 @@ var IC={
  wheels:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="16" stroke-dasharray="4 3"/><circle cx="32" cy="32" r="4" fill="currentColor"/><path d="M32 16v12M32 36v12M16 32h12M36 32h12"/></svg>',
  accessories:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M12 40c0-12 9-22 20-22s20 10 20 22z"/><path d="M8 40h48v6H8zM32 18v-6"/><path d="M20 32h24"/></svg>'
 };
+IC.fuel=IC.engine;
 var SVC=[
  ["Routine Maintenance","Oil Changes, Tire and Tube Replacement, Fluid Checks & Filter Replacements.","svc-routine"],
  ["Brake Services","Brake System Maintenance, Inspection and Repair. Replacement of Worn Pads, Rotors and Components. Come Experience what our clients are saying.","svc-brakes"],
@@ -771,7 +780,7 @@ var HOURLY=[
  ["Paintwork","$100/h",["Paintwork for anything is $100/hour and billed hourly, with a minimum of 5 hours."]]
 ];
 var CATS=[
- ["engine","Engine & Top End"],["brakes","Brakes"],["suspension","Suspension & Steering"],["electrical","Electrical"],
+ ["engine","Engine & Top End"],["fuel","Fuel System"],["brakes","Brakes"],["suspension","Suspension & Steering"],["electrical","Electrical"],
  ["drivetrain","Drivetrain & Chain"],["filters","Filters, Oil & Fluids"],["controls","Controls & Cables"],["wheels","Tires & Wheels"],["accessories","Accessories & Protection"]
 ];
 var VEH=[
@@ -802,12 +811,12 @@ var P=[
  [52,"PeakRPM CDI Box (tested)","CDI8848","RM Stator",210.89,"electrical",[],"Plug-and-play aftermarket CDI box. See supplier listing for fitment."],
  [49,"Ignition Coil (CCL0304)","CCL0304","MoGo",27.99,"electrical",["chinese"],"Fits: GY6 150cc."],
  [54,"Kill Switch, 2-wire","CKS0600","MoGo",15.99,"electrical","u","Handlebar engine kill switch, 2-wire."],
- [39,"Honda Carburetor (replaces 16100-HN7-013)","CK9224","Quad Logic",175.59,"engine",["honda"],"Complete carburetor, replaces Honda 16100-HN7-013."],
- [40,"Kawasaki Carburetor (replaces 15003-1080)","CK9127","Quad Logic",69.95,"engine",["kawasaki"],"Complete carburetor, replaces Kawasaki 15003-1080 / 15001-1382."],
+ [39,"Honda Carburetor (replaces 16100-HN7-013)","CK9224","Quad Logic",175.59,"fuel",["honda"],"Complete carburetor, replaces Honda 16100-HN7-013."],
+ [40,"Kawasaki Carburetor (replaces 15003-1080)","CK9127","Quad Logic",69.95,"fuel",["kawasaki"],"Complete carburetor, replaces Kawasaki 15003-1080 / 15001-1382."],
  [59,"JE Pistons Piston Kit 98.00mm","PK305X","Pro X",78.75,"engine",["honda"],"Fits: Honda TRX450R 2006–09. 98.00mm bore, dome piston."],
  [61,"Vertex Exhaust Gasket Kit 823136","EG3136","Vertex",9.88,"engine",["honda"],"Fits: Honda SXS1000 Pioneer 2016–20."],
  [62,"Cometic Gasket Kit, Polaris","GKP001C","Cometic Gasket",25.45,"engine",["polaris"],"Polaris gasket kit. See supplier listing for model."],
- [55,"Petcock (PC002), Honda","PC002","Cycle Pro",19.52,"engine",["honda"],"Honda fuel petcock. Confirm model."],
+ [55,"Petcock (PC002), Honda","PC002","Cycle Pro",19.52,"fuel",["honda"],"Honda fuel petcock. Confirm model."],
  [20,"Sprocket, 420 Chain, 12T","CSP031212","MoGo",16.99,"drivetrain",["chinese"],"Front sprocket for 420 chain, 12 tooth."],
  [34,"CFMOTO CV Axle Assembly","AX79006","Wide Open Axles",159.50,"drivetrain",["cfmoto"],"Wide Open CV axle for CFMOTO ATV/UTV. Confirm position and model."],
  [21,"Clutch Cable, Honda TRX450R","CB2405A","All Balls Racing",11.83,"controls",["honda"],"Fits: Honda TRX450R 2004–08."],
@@ -1057,7 +1066,7 @@ function freeShip(){return subtotal()>=PROMO.ship;}
 function giftOn(){return subtotal()>=PROMO.gift;}
 function promoHTML(){var sub=subtotal(),h="";
   if(sub<PROMO.ship)h+='<div class="promo-line todo">Add '+money(PROMO.ship-sub)+' more for <b>free shipping</b> (items under 10 lb).</div>';
-  else h+='<div class="promo-line">✓ Free shipping'+(heavyInCart()?' on items under 10 lb. Heavier items ship at cost.':' unlocked.')+'</div>';
+  else h+='<div class="promo-line'+(heavyInCart()?' todo':'')+'">'+(heavyInCart()?'Free shipping applies only when every item is under 10 lb, so this order ships at the regular rate.':'✓ Free Regular shipping unlocked.')+'</div>';
   if(sub>=PROMO.ship&&sub<PROMO.gift)h+='<div class="promo-line todo">Add '+money(PROMO.gift-sub)+' more for a <b>free bottle of foam filter oil</b> ($13.95 value).</div>';
   if(sub>=PROMO.gift)h+='<div class="promo-line">✓ Free foam filter oil added ($13.95 value).</div>';
   return h;}
@@ -1073,10 +1082,15 @@ document.addEventListener("keydown",function(e){
 
 /* ---------- checkout ---------- */
 var SHIP={ customer:{title:"Ship to my address",tag:"Home delivery",from:"Supplier",to:"Your address",desc:"Your parts ship straight from the supplier to the address you enter."},
-           pickup:{title:"Ship to the shop",tag:"Pick up / install",from:"Supplier",to:"Avondale shop",desc:"Parts ship to Avondale Dirt Bike & ATV. Pick them up, or have Dennis install them."},
+           pickup:{title:"Ship to the shop for install",tag:"Shop install",from:"Supplier",to:"Avondale shop",desc:"Parts ship to the shop with your name on the package, and Dennis installs them. Install labor is quoted separately."},
            shop:{title:"Ship to the workshop",tag:"Mechanic order",from:"Supplier",to:"Avondale workshop",desc:"Parts ordered by shop staff for a repair ship straight to the workshop, tied to a work order."}};
 function flowSVG(to){return '<svg class="flow" viewBox="0 0 300 46" aria-hidden="true"><rect x="2" y="8" width="96" height="30" rx="6" fill="#f4f1ea" stroke="#d6d0c4"/><text x="50" y="28" font-size="12" text-anchor="middle" font-family="Inter,sans-serif" fill="#333">Supplier</text><path d="M104 23h88" stroke="#f26a1b" stroke-width="3" stroke-dasharray="6 4"/><path d="M190 16l10 7-10 7z" fill="#f26a1b"/><rect x="204" y="8" width="94" height="30" rx="6" fill="#fff8f2" stroke="#f26a1b"/><text x="251" y="28" font-size="12" text-anchor="middle" font-family="Inter,sans-serif" fill="#333">'+to+'</text></svg>';}
 function mode(){return S.staff?"shop":"customer";}
+var SPEEDS={regular:{label:"Regular",days:"usually 3–6 days",fee:20.25},twoday:{label:"2-Day",days:"2–4 days, depending on when the order is placed",fee:25.25}};
+function speed(){return S.co.speed==="twoday"?"twoday":"regular";}
+function shipFree(){return speed()==="regular"&&freeShip()&&!heavyInCart();}
+function shipCost(){if(mode()!=="customer")return 0;return shipFree()?0:SPEEDS[speed()].fee;}
+function speedHTML(){var sp=speed();return '<h3 style="margin-top:18px;font-size:18px">Shipping speed</h3><div class="route">'+["regular","twoday"].map(function(k){var o=SPEEDS[k],on=sp===k,pr=(k==="regular"&&freeShip()&&!heavyInCart())?"FREE":money(o.fee);return '<button type="button" class="ropt'+(on?" on":"")+'" data-speed="'+k+'" aria-pressed="'+on+'"><div class="tag">'+pr+(on?" ✓":"")+'</div><h4>'+o.label+'</h4><p>'+o.days+'</p></button>';}).join("")+'</div><p class="note" style="margin-top:6px">Free shipping on orders over $175 applies to Regular shipping when every item is under 10 lb.</p>';}
 function dest(){return S.staff?"workshop":(S.co.dest==="pickup"?"pickup":"home");}
 function renderSteps(){document.querySelectorAll("#steps div").forEach(function(d){var s=+d.dataset.s;d.className=s===S.step?"on":(s<S.step?"done":"");});}
 function val(id){var el=document.getElementById(id);return el?el.value.trim():"";}
@@ -1095,8 +1109,8 @@ function renderCheckout(){renderSteps();renderSummary();
         h+='<h3 style="margin-top:18px;font-size:18px">Shipping address</h3><div class="fgrid">'+inp("name","Full name",{ac:"name"})+inp("email","Email",{type:"email",ac:"email",hint:"your receipt is sent here"})+inp("addr","Street address",{full:true,ac:"street-address"})+inp("city","City",{ac:"address-level2"})+'<div class="fgrid" style="gap:12px">'+inp("state","State",{value:"AZ"})+inp("zip","ZIP",{im:"numeric"})+'</div>'+inp("phone","Phone",{type:"tel",hint:"optional",ac:"tel"})+'</div>';
       } else {
         h+='<h3 style="margin-top:18px;font-size:18px">Your contact info</h3><div class="fgrid">'+inp("name","Full name",{ac:"name"})+inp("email","Email",{type:"email",ac:"email",hint:"your receipt is sent here"})+inp("phone","Phone",{type:"tel",hint:"so the shop can tell you it's in",ac:"tel"})+
-          '<label class="f">When it arrives<select id="pickupOpt"><option value="pickup"'+(S.co.pickupOpt!=="install"?" selected":"")+'>I\'ll pick it up</option><option value="install"'+(S.co.pickupOpt==="install"?" selected":"")+'>Please install it (labor quoted separately)</option></select></label></div>'+
-          '<div class="shipto"><b>Ships to</b>Avondale Dirt Bike &amp; ATV, Avondale, AZ<br><span style="color:var(--muted);font-size:13px">Dennis contacts you when your parts arrive.</span></div>';
+          '</div>'+
+          '<div class="shipto"><b>Ships to</b>Avondale Dirt Bike &amp; ATV<br>11346 W. Buchanan St, Avondale, AZ 85323<br><span style="color:var(--muted);font-size:13px">Your name goes on the package as the reference. Dennis contacts you to schedule the install.</span></div>';
       }
     } else {
       h='<h2>Shop order</h2><p style="color:var(--muted);margin-top:0">You\'re signed in as shop staff (demo), so this order ships to the workshop.</p>'+
@@ -1104,6 +1118,7 @@ function renderCheckout(){renderSteps();renderSummary();
       h+='<h3 style="margin-top:18px;font-size:18px">Work order</h3><div class="fgrid">'+inp("wo","Work order #")+inp("tech","Technician")+inp("cust","Customer on the ticket",{hint:"optional"})+inp("eta","Needed by",{type:"date"})+'</div>'+
         '<div class="shipto"><b>Ships to</b>Avondale Dirt Bike &amp; ATV workshop: shop address on file</div>';
     }
+    if(m==="customer")h+=speedHTML();
     h+='<div class="err" id="err"></div><div class="co-nav"><button class="btn btn-light" data-go="shop">&larr; Keep shopping</button><div style="display:flex;gap:8px"><button class="btn btn-light" id="fill">Fill demo details</button><button class="btn btn-primary" id="next">Continue</button></div></div>';
   }
   if(S.step===2){
@@ -1127,7 +1142,8 @@ function renderCheckout(){renderSteps();renderSummary();
   if(S.step===4){
     var c=S.co;
     h='<h2>Review &amp; place order</h2>'+
-      '<div class="shipto"><b>Delivery</b>'+(m==="customer"?(dest()==="pickup"?'Ship to the shop: Avondale Dirt Bike &amp; ATV<br>'+esc(c.name)+' · '+(c.pickupOpt==="install"?"Shop installs":"Customer pickup")+'<br><span style="color:var(--muted);font-size:13px">Dennis contacts you when it arrives</span>':esc(c.name)+"<br>"+esc(c.addr)+", "+esc(c.city)+", "+esc(c.state)+" "+esc(c.zip)+'<br><span style="color:var(--muted);font-size:13px">Drop-ships from the supplier directly to this address</span>'):'Avondale workshop (address on file)<br>Work order #'+esc(c.wo)+' · Tech: '+esc(c.tech)+'<br><span style="color:var(--muted);font-size:13px">Drop-ships from the supplier directly to the workshop</span>')+'</div>'+
+      '<div class="shipto"><b>Delivery</b>'+(m==="customer"?(dest()==="pickup"?'Ship to the shop for install: Avondale Dirt Bike &amp; ATV, 11346 W. Buchanan St, Avondale, AZ 85323<br>Package reference: '+esc(c.name)+'<br><span style="color:var(--muted);font-size:13px">Dennis contacts you to schedule the install</span>':esc(c.name)+"<br>"+esc(c.addr)+", "+esc(c.city)+", "+esc(c.state)+" "+esc(c.zip)+'<br><span style="color:var(--muted);font-size:13px">Drop-ships from the supplier directly to this address</span>'):'Avondale workshop (address on file)<br>Work order #'+esc(c.wo)+' · Tech: '+esc(c.tech)+'<br><span style="color:var(--muted);font-size:13px">Drop-ships from the supplier directly to the workshop</span>')+'</div>'+
+      (m==="customer"?'<div class="shipto"><b>Shipping</b>'+SPEEDS[speed()].label+' ('+SPEEDS[speed()].days+') · '+(shipCost()?money(shipCost()):"Free")+'</div>':'')+
       '<div class="shipto"><b>Vehicle</b>'+esc(c.ymm||"Not specified")+(c.vin?" · VIN "+esc(c.vin):"")+(c.notes?'<br><span style="color:var(--muted);font-size:13px">'+esc(c.notes)+'</span>':'')+'</div>'+
       '<div class="shipto"><b>Payment</b>'+(m==="customer"?(S.pay==="card"?"Card ending "+esc((c.cc||"").replace(/\D/g,"").slice(-4)||"····")+" (simulated)":"Wallet (simulated)"):"Shop supplier account (demo)")+'</div>'+
       (m==="customer"?'<label class="ownfit"><input type="checkbox" id="ownFit"'+(S.co.ownFit?" checked":"")+'><span><b>I checked that these parts fit my machine.</b> I chose them using the year, make and model listed on each part, and I understand fitment is my responsibility.</span></label><div class="err" id="err"></div>':'')+
@@ -1139,6 +1155,7 @@ function renderCheckout(){renderSteps();renderSummary();
 function wireStep(){
   var m=mode(),next=$("#next"),back=$("#back"),fill=$("#fill"),place=$("#place");
   document.querySelectorAll("[data-dest]").forEach(function(b){b.onclick=function(){keepAll();S.co.dest=b.dataset.dest;renderCheckout();renderSummary();};});
+  document.querySelectorAll("[data-speed]").forEach(function(b){b.onclick=function(){keepAll();S.co.speed=b.dataset.speed;renderCheckout();};});
   document.querySelectorAll("[data-pay]").forEach(function(b){b.onclick=function(){S.pay=b.dataset.pay;keepAll();renderCheckout();};});
   if(back)back.onclick=function(){keepAll();S.step--;renderCheckout();window.scrollTo(0,0);};
   if(fill)fill.onclick=function(){
@@ -1178,15 +1195,15 @@ function renderSummary(){
   $("#coSum").innerHTML='<h3 style="font-size:20px">Order summary</h3>'+ids.map(function(id){return lineHTML(id,S.step<4);}).join("")+
    '<div style="margin-top:10px"><div class="tot"><span>Subtotal</span><span>'+money(sub)+'</span></div>'+
    (giftOn()&&m==="customer"?'<div class="tot"><span>'+PROMO.giftName+'</span><span>$0.00</span></div>':'')+
-   '<div class="tot"><span>Shipping</span><span>'+(dest()==="home"?(freeShip()?(heavyInCart()?"Free under 10 lb · heavy items at cost":"Free"):"Quoted at checkout"):(dest()==="pickup"?"Free to the shop":"Shop account"))+'</span></div>'+
+   '<div class="tot"><span>Shipping'+(m==="customer"?" ("+SPEEDS[speed()].label+")":"")+'</span><span>'+(m==="customer"?(shipCost()===0?"Free":money(shipCost())):"Shop account")+'</span></div>'+
    '<div class="tot"><span>Sales tax</span><span>Calculated in production</span></div>'+
-   '<div class="tot big"><span>Demo total</span><span>'+money(sub)+'</span></div></div>'+
+   '<div class="tot big"><span>Demo total</span><span>'+money(sub+shipCost())+'</span></div></div>'+
    (m==="customer"?promoHTML():'')+
-   '<div class="shipto" style="margin-top:12px"><b>Fulfillment</b>'+({home:"Supplier &rarr; customer's address",pickup:"Supplier &rarr; shop (customer pickup)",workshop:"Supplier &rarr; workshop (mechanic order)"})[dest()]+'</div>';
+   '<div class="shipto" style="margin-top:12px"><b>Fulfillment</b>'+({home:"Supplier &rarr; customer's address",pickup:"Supplier &rarr; shop (install)",workshop:"Supplier &rarr; workshop (mechanic order)"})[dest()]+'</div>';
 }
 function placeOrder(){
-  var m=mode(),n=Math.floor(1000+Math.random()*9000);
-  S.lastOrder={no:"ADB-DEMO-"+n,mode:m,dest:dest(),gift:(m==="customer"&&giftOn()),freeShip:(m==="customer"&&freeShip()),ownFit:!!S.co.ownFit,items:JSON.parse(JSON.stringify(S.cart)),total:subtotal(),co:JSON.parse(JSON.stringify(S.co)),pay:S.pay};
+  var m=mode(),n=Math.floor(1000+Math.random()*9000);if(dest()==="pickup")S.co.pickupOpt="install";
+  S.lastOrder={no:"ADB-DEMO-"+n,mode:m,dest:dest(),gift:(m==="customer"&&giftOn()),freeShip:(m==="customer"&&shipFree()),ship:(m==="customer"?{speed:SPEEDS[speed()].label,cost:shipCost()}:null),ownFit:!!S.co.ownFit,items:JSON.parse(JSON.stringify(S.cart)),total:Math.round((subtotal()+shipCost())*100)/100,co:JSON.parse(JSON.stringify(S.co)),pay:S.pay};
   S.lastOrder.date=new Date().toISOString();S.lastOrder.emailState=(o_cust(S.lastOrder)&&CONFIG.EMAIL_ENDPOINT)?"sending":"off";
   S.orders.push(S.lastOrder);track("purchase",{transaction_id:S.lastOrder.no,currency:"USD",value:S.lastOrder.total,fulfillment:S.lastOrder.dest});
   S.cart={};persist();updateCart();S.step=1;
@@ -1207,7 +1224,7 @@ function renderConf(){
    (o.gift||o.freeShip?'<div class="promo-line">'+(o.freeShip?"✓ Free shipping applied. ":"")+(o.gift?"✓ Free foam filter oil included ($13.95 value).":"")+'</div>':'')+
    '<h2 style="font-size:22px;margin-top:26px">How it gets there</h2>'+
    '<div class="flowbig"><div class="node">Supplier<small>ships the parts</small></div><div class="arrow">&rarr;</div><div class="node dest">'+(o.dest==="home"?esc(c.name)+'<small>'+esc(c.city)+', '+esc(c.state)+' '+esc(c.zip)+'</small>':(o.dest==="pickup"?'Avondale shop<small>'+(c.pickupOpt==="install"?"shop installs":"pickup for "+esc(c.name))+'</small>':'Avondale workshop<small>WO #'+esc(c.wo)+'</small>'))+'</div></div>'+
-   '<p class="note" style="margin-top:0">'+({home:"Ships straight to the customer. The shop never handles the box.",pickup:"Ships to the shop. Dennis lets the customer know when it's in.",workshop:"Mechanic orders drop-ship to the workshop, ready for the job on the lift."})[o.dest]+'</p>'+
+   '<p class="note" style="margin-top:0">'+({home:"Ships straight to the customer. The shop never handles the box.",pickup:"Ships to the shop with the customer's name on the package. Dennis schedules the install.",workshop:"Mechanic orders drop-ship to the workshop, ready for the job on the lift."})[o.dest]+'</p>'+
    '<h2 style="font-size:22px;margin-top:26px">Behind the scenes <span class="planned">Planned workflow</span></h2>'+
    '<ol class="tl">'+
     '<li><div class="num">1</div><div><b class="tt">Dennis gets an order ticket by email, every time</b><span>Sent to '+esc(CONFIG.SHOP_EMAIL)+' whether the parts go to the customer, the shop or the workshop. The subject carries <code class="tagc">'+tag+'</code> so Gmail can file it automatically.</span></div></li>'+
@@ -1234,8 +1251,8 @@ $("#resetBtn").onclick=function(){S.cart={};S.co={};S.step=1;S.lastOrder=null;S.
 
 /* ---------- email ---------- */
 function o_cust(o){return o.mode==="customer";}
-function itemsArr(o){var a=Object.keys(o.items).map(function(id){var p=byId[id];return {name:p.name,sku:p.sku,qty:o.items[id],price:p.price,fit:(p.fit==="u"?"Universal / multi-fit":fitText(p))+(p.heavy?" · over 10 lb":"")};});if(o.gift)a.push({name:PROMO.giftName,sku:"UFF100",qty:1,price:0,fit:"Promo: orders over $250"});return a;}
-function shipToText(o){var c=o.co;return o.dest==="pickup"?"Avondale Dirt Bike & ATV (shop)\n"+(c.pickupOpt==="install"?"Shop installs":"Customer pickup")+": "+c.name:[c.name,c.addr,c.city+", "+c.state+" "+c.zip].join("\n");}
+function itemsArr(o){var a=Object.keys(o.items).map(function(id){var p=byId[id];return {name:p.name,sku:p.sku,qty:o.items[id],price:p.price,fit:(p.fit==="u"?"Universal / multi-fit":fitText(p))+(p.heavy?" · over 10 lb":"")};});if(o.gift)a.push({name:PROMO.giftName,sku:"UFF100",qty:1,price:0,fit:"Promo: orders over $250"});if(o.ship)a.push({name:"Shipping: "+o.ship.speed,sku:"SHIPPING",qty:1,price:o.ship.cost,fit:o.ship.cost?"Shipping":"Free shipping"});return a;}
+function shipToText(o){var c=o.co;return o.dest==="pickup"?"Avondale Dirt Bike & ATV (shop install)\n11346 W. Buchanan St\nAvondale, AZ 85323\nPackage reference: "+c.name:[c.name,c.addr,c.city+", "+c.state+" "+c.zip].join("\n");}
 function receiptPayload(o){var c=o.co;return {type:"receipt",to:c.email,orderNo:o.no,date:o.date,name:c.name,shipMode:o.dest,pickupOpt:c.pickupOpt||"",ownFit:!!o.ownFit,freeShip:!!o.freeShip,gift:!!o.gift,
   shipTo:shipToText(o),vehicle:c.ymm||"",vin:c.vin||"",notes:c.notes||"",phone:c.phone||"",items:itemsArr(o),total:o.total,
   payment:o.pay==="card"?"Card ending "+((c.cc||"").replace(/\D/g,"").slice(-4)||"4242")+" (simulated)":"Wallet (simulated)"};}
@@ -1268,7 +1285,7 @@ function ticketPreview(o){var c=o.co,items=itemsArr(o),cust=o_cust(o);
   var title=cust?"NEW ONLINE PARTS ORDER":"SHOP PARTS ORDER";
   var sub={home:"Customer order · drop-ship to customer",pickup:"Customer order · ship to SHOP ("+(c.pickupOpt==="install"?"install":"pickup")+")",workshop:"Mechanic order · drop-ship to workshop"}[o.dest];
   var rows=cust?[["Customer",esc(c.name)],["Email",esc(c.email)],["Ship to",esc(shipToText(o)).replace(/\n/g,"<br>")],["Vehicle",esc(c.ymm||"not given")]]:[["Work order #",esc(c.wo)],["Technician",esc(c.tech)],["Ship to","WORKSHOP"],["Vehicle",esc(c.ymm||"not given")]];
-  var todo=cust?(o.dest==="pickup"?["Check fitment","Order from J&M, ship to the SHOP","Call or text the customer when it arrives","Hit Reply to email the customer"]:["Check fitment","Order from J&M, ship to the CUSTOMER","Write in J&M order # and tracking #","Hit Reply to send tracking to the customer"]):["Approve parts for WO #"+esc(c.wo),"Order from J&M, ship to the WORKSHOP","Add the parts cost to the repair ticket"];
+  var todo=cust?(o.dest==="pickup"?["Check fitment","Order from J&M, ship to the SHOP (11346 W. Buchanan St) with the customer's name on the package","Call or text the customer to schedule the install","Hit Reply to email the customer"]:["Check fitment","Order from J&M, ship to the CUSTOMER","Write in J&M order # and tracking #","Hit Reply to send tracking to the customer"]):["Approve parts for WO #"+esc(c.wo),"Order from J&M, ship to the WORKSHOP","Add the parts cost to the repair ticket"];
   return '<div class="mail"><div class="mail-h"><div><b>To</b>'+esc(CONFIG.SHOP_EMAIL)+'</div><div><b>Subject</b>'+(cust?"[ADB-PARTS-ORDER] ":"[ADB-SHOP-ORDER] ")+o.no+' · '+money(o.total)+'</div></div>'+
    '<div class="mail-b" style="padding:0"><div style="background:#111;color:#fff;padding:10px 16px"><div style="font-size:11px;letter-spacing:2px;color:#ff8a8f;font-weight:700">AVONDALE DIRT BIKE &amp; ATV</div><div style="font-size:19px;font-weight:700">'+title+'</div><div style="font-size:12.5px;color:#ccc">'+sub+'</div></div>'+
    '<div style="padding:12px 16px"><table>'+rows.map(function(r){return '<tr><td style="width:34%;font-size:12px;font-weight:700;text-transform:uppercase;color:#555">'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join("")+'</table>'+
@@ -1279,7 +1296,7 @@ function mailFrame(to,subject,body){
   return '<div class="mail"><div class="mail-h"><div><b>From</b>'+esc(CONFIG.SHOP_NAME)+'</div><div><b>To</b>'+esc(to)+'</div><div><b>Subject</b>'+esc(subject)+'</div></div><div class="mail-b"><div class="brand">'+esc(CONFIG.SHOP_NAME)+'</div>'+body+'</div></div>';}
 function receiptPreview(o){
   var c=o.co,rows=itemsArr(o).map(function(i){return '<tr><td>'+esc(i.name)+'<br><small style="color:#888">'+i.sku+' · Qty '+i.qty+'</small></td><td class="r">'+money(i.price*i.qty)+'</td></tr>';}).join("");
-  var body='<p>Hi '+esc((c.name||"").split(" ")[0])+',</p><p>Thanks for your order! Here\'s your receipt. '+(o.dest==="pickup"?"Your parts ship to our shop, and we\'ll contact you as soon as they arrive.":"Your parts ship straight from our supplier to the address below, and we\'ll email tracking once they ship.")+'</p>'+
+  var body='<p>Hi '+esc((c.name||"").split(" ")[0])+',</p><p>Thanks for your order! Here\'s your receipt. '+(o.dest==="pickup"?"Your parts ship to our shop at 11346 W. Buchanan St, Avondale, and we\'ll contact you to schedule the install.":"Your parts ship straight from our supplier to the address below, and we\'ll email tracking once they ship.")+'</p>'+
     '<p><b>Order '+o.no+'</b></p><table>'+rows+'<tr><td><b>Total</b></td><td class="r"><b>'+money(o.total)+'</b></td></tr></table>'+
     '<p><b>Ships to</b><br>'+esc(shipToText(o)).replace(/\n/g,"<br>")+'</p>'+
     '<p>Need to return something? Use <b>Help &amp; Returns</b> on our website and give the assistant this order number.</p>'+
@@ -1287,18 +1304,50 @@ function receiptPreview(o){
   return mailFrame(c.email,"Your order "+o.no+" from "+CONFIG.SHOP_NAME,body);
 }
 
+
+/* ---------- request forms: "Looking for something else?" and custom sprockets ---------- */
+var RQ={
+ else:{title:"Looking for something else?",intro:"Tell us your machine and the part or brand you want. The shop emails you with price and availability.",
+  fields:[["rqName","Full name",1],["rqPhone","Phone",1,"tel"],["rqEmail","Best email",1,"email"],["rqYear","Year",0],["rqMake","Make",0],["rqModel","Model",0],["rqPart","Part or brand you want",1,"",1]]},
+ sprocket:{title:"Request a custom sprocket",intro:"Custom sprockets for most applications, including antique motorcycles. Lead time is 1–3 weeks (older or rare bikes can take longer). Priced by application. Never discounted, and no returns on custom sprockets.",
+  fields:[["rqFirst","First name",1],["rqLast","Last name",1],["rqEmail","Email (so the shop can send your price)",1,"email"],["rqPhone","Phone (optional)",0,"tel"],["rqYear","Year",1],["rqMake","Make",1],["rqModel","Model",1],["rqFront","Front sprocket tooth count",1],["rqRear","Rear sprocket tooth count",1],["rqChain","Chain size (e.g. 520, 530)",1],["rqLinks","Number of links in the chain (if known)",0]]}
+};
+function openForm(kind){var F=RQ[kind];
+  $("#pBox").innerHTML='<button class="x" data-close aria-label="Close">&times;</button><div class="rq"><h2>'+F.title+'</h2><p style="color:var(--muted)">'+F.intro+'</p><div class="fgrid">'+
+   F.fields.map(function(x){return '<label class="f'+(x[4]?' full':'')+'">'+x[1]+(x[2]?' <span class="req">*</span>':'')+'<input id="'+x[0]+'" type="'+(x[3]||"text")+'" autocomplete="off"></label>';}).join("")+
+   '</div><div class="err" id="rqErr"></div><div class="co-nav"><button class="btn btn-light" data-close>Cancel</button><button class="btn btn-primary" id="rqSend">Send request</button></div></div>';
+  $("#pModal").classList.add("on");$("#scrim").classList.add("on");
+  $("#rqSend").onclick=function(){
+    var v={};F.fields.forEach(function(x){v[x[0]]=(document.getElementById(x[0]).value||"").trim();});
+    var miss=F.fields.filter(function(x){return x[2]&&!v[x[0]];});
+    if(miss.length){$("#rqErr").textContent="Please fill in: "+miss.map(function(x){return x[1];}).join(", ")+".";return;}
+    if(!/^\S+@\S+\.\S+$/.test(v.rqEmail)){$("#rqErr").textContent="Please enter a valid email address.";return;}
+    var no="ADB-REQ-"+Math.floor(1000+Math.random()*9000);
+    var veh=[v.rqYear,v.rqMake,v.rqModel].filter(Boolean).join(" ")||"not given";
+    var part=kind==="sprocket"?"CUSTOM SPROCKET for "+v.rqFirst+" "+v.rqLast+(v.rqPhone?" ("+v.rqPhone+")":"")+": front "+v.rqFront+"T, rear "+v.rqRear+"T, chain "+v.rqChain+(v.rqLinks?", "+v.rqLinks+" links":", links unknown")
+      :"LOOKING FOR SOMETHING ELSE from "+v.rqName+" ("+v.rqPhone+"): "+v.rqPart;
+    track("part_request",{kind:kind});
+    var done=function(note){$("#pBox").innerHTML='<button class="x" data-close aria-label="Close">&times;</button><div class="rq"><h2>Request sent</h2><p><b>Request #:</b> '+no+'</p><p>The shop will email <b>'+esc(v.rqEmail)+'</b>'+(kind==="sprocket"?" with a price for your custom sprocket.":" with price and availability.")+'</p><p class="note">'+note+'</p><div class="co-nav"><span></span><button class="btn btn-primary" data-close>Done</button></div></div>';};
+    if(!CONFIG.EMAIL_ENDPOINT){done("Real email isn't connected in this copy of the demo, so nothing was sent.");return;}
+    $("#rqSend").disabled=true;$("#rqSend").textContent="Sending…";
+    sendEmail("request",{to:v.rqEmail,reqNo:no,part:part,vehicle:veh},function(ok){done(ok?"A copy is in your inbox.":"Your request number is saved, but the email couldn't be sent just now.");});
+  };
+}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-form]");if(b){e.preventDefault();openForm(b.dataset.form);}});
+
 /* ---------- help & returns assistant ---------- */
-var POLICY_TAG='<span class="pol">Sample policy. The shop sets the final terms.</span>';
+var POLICY_TAG='';
+var SHOP_ADDR="Avondale Dirt Bike & ATV, 11346 W. Buchanan St, Avondale, AZ 85323";
 var FAQ=[
- {k:["how long","window","days","deadline","time limit"],a:"You can request a return within 30 days of delivery."+POLICY_TAG},
- {k:["refund","money back","credit"],a:"Refunds go back to your original payment method once the returned part is received and inspected. We email you when it's processed."+POLICY_TAG},
- {k:["label","return shipping","who pays","shipping cost","postage"],a:"If we sent the wrong part or it arrived damaged or defective, we email you a prepaid return label. For other returns (ordered the wrong part, changed your mind), return shipping comes out of your refund."+POLICY_TAG},
- {k:["installed","used","mounted","ridden"],a:"Parts that have been installed or used can't be returned unless they're defective. Defective parts go through a warranty review, and we help you file it."+POLICY_TAG},
- {k:["electrical","stator","coil","battery","cdi","regulator"],a:"Electrical parts can only be returned unopened, because they can't be tested once installed. Defective electrical parts go through a warranty review."+POLICY_TAG},
- {k:["fit","fitment","wrong part","doesn't fit","doesnt fit","compatible"],a:"If a part doesn't fit, start a return and choose \"Doesn't fit my vehicle\". Include your year, make and model. Customers choose their own parts, so returns for fit follow the shop's return policy (unused, original packaging), and return shipping comes out of the refund."+POLICY_TAG},
- {k:["damaged","broken","cracked","bent","missing"],a:"Sorry about that! Report shipping damage within 48 hours of delivery and include a photo. Start a return and choose \"Arrived damaged\"."+POLICY_TAG},
+ {k:["how long","window","days","deadline","time limit"],a:"You have <b>30 days from the shipping date</b> to return a part. Your refund is issued once the part is back in the shop's hands, within 30 days of purchase."},
+ {k:["refund","money back","credit","restocking","fee"],a:"Refunds go back to your original payment method once the returned part is in the shop's hands, within 30 days of purchase. A <b>25% restocking fee</b> applies to all returnable items."},
+ {k:["label","return shipping","who pays","shipping cost","postage"],a:"You pay return shipping to the shop: "+SHOP_ADDR+"."},
+ {k:["installed","used","mounted","ridden"],a:"Parts can't be returned once they've been installed."},
+ {k:["electrical","stator","coil","battery","cdi","regulator","switch","sensor","computer"],a:"Electrical components can't be returned. That includes switches, sensors, computers and ignition coils."},
+ {k:["fit","fitment","wrong part","doesn't fit","doesnt fit","compatible"],a:"If a part doesn't fit and hasn't been installed, start a return and choose \"Doesn't fit my vehicle\". Returns are accepted within 30 days of the shipping date, a 25% restocking fee applies, and you pay return shipping to the shop."},
+ {k:["damaged","broken","cracked","bent","missing"],a:"Sorry about that! Start a return and choose \"Arrived damaged\", and add a photo if you can. Returns are accepted within 30 days of the shipping date, a 25% restocking fee applies, and you pay return shipping to the shop."},
  {k:["exchange","swap","different size"],a:"The quickest way to exchange is to start a return for the old part and place a new order for the right one. The shop can help you pick the correct part."},
- {k:["warranty","defect","defective","stopped working","failed"],a:"Defective parts go through a warranty review with the manufacturer. Start a return, choose \"Defective\", and we'll take it from there."},
+ {k:["warranty","defect","defective","stopped working","failed"],a:"If a part is defective and hasn't been installed, start a return and choose \"Defective\". Parts can't be returned once installed, so if it's already on your machine, call the shop and Dennis will talk it through."},
  {k:["track","where","status","shipped","arrive","delivery"],a:"Your parts ship straight from our supplier. Tracking is emailed to you as soon as they ship. Send me your order number and I'll look it up."},
  {k:["phone","call","talk","person","human","someone","contact"],a:"You can reach the shop at "+CONFIG.SHOP_PHONE+", or email parts questions to "+CONFIG.SHOP_EMAIL+". You don't need to call to complete a return, though. I can do it right here."},
  {k:["install","labor","put it on","mechanic"],a:"The shop installs aftermarket parts and accessories. Use \"Schedule a Service\" on the home page to book it."}
@@ -1325,7 +1374,7 @@ function menu(intro){CH.ctx=null;
 function lastOrderQR(){var cs=S.orders.filter(o_cust).slice(-1);return cs.length?[[cs[0].no,function(){handleOrderNo(cs[0].no);}]]:null;}
 function answer(key){for(var i=0;i<FAQ.length;i++){if(FAQ[i].k.indexOf(key)>=0){bot(FAQ[i].a,[["Start a return",startReturn],["Main menu",function(){menu();}]]);return;}}}
 function showPolicy(){
-  bot("Here's how returns work:<ul><li>Request a return within <b>30 days</b> of delivery</li><li>Parts must be <b>unused, in their original packaging</b></li><li>Installed parts can only be returned if they're defective (warranty review)</li><li>Electrical parts can only be returned unopened</li><li>Report shipping damage within <b>48 hours</b>, with a photo</li><li>If we made a mistake or the part is damaged or defective, the return label is free</li></ul>"+POLICY_TAG,
+  bot("Here's how returns work:<ul><li>No returns on <b>electrical components</b> (switches, sensors, computers, ignition coils)</li><li>A <b>25% restocking fee</b> applies to all returnable items</li><li>Return within <b>30 days of the shipping date</b></li><li>You pay return shipping to the shop</li><li>Your refund is issued once the part is in the shop's hands, within 30 days of purchase</li><li><b>No returns once installed</b></li></ul>",
    [["Start a return",startReturn],["Main menu",function(){menu();}]]);
 }
 function startReturn(){CH={state:"order",ord:null,sel:{},reason:"",cond:"",photo:false};
@@ -1337,13 +1386,16 @@ function handleOrderNo(txt){
   if(!o_cust(o)){bot("That's a workshop order, tied to work order #"+esc(o.co.wo)+". Shop orders are handled directly by the shop, not through this assistant.",[["Main menu",function(){menu();}]]);CH.state="idle";return;}
   if(CH.state==="track"){CH.state="idle";
     bot("Found it: <b>"+o.no+"</b> for "+esc(o.co.name)+".\nStatus: <b>Order received</b>. It ships straight from our supplier to "+esc(o.co.city)+", "+esc(o.co.state)+", and tracking is emailed once it ships.\n<small style=\"color:#888\">Demo status</small>",[["Start a return",startReturn],["Main menu",function(){menu();}]]);return;}
+  if(Date.now()-new Date(o.date).getTime()>30*864e5){CH.state="idle";bot("Order <b>"+o.no+"</b> is more than 30 days past its shipping date, so it's outside the return window.",[["Call the shop",function(){answer("phone");}],["Main menu",function(){menu();}]]);return;}
+  var all=Object.keys(o.items),ids=all.filter(function(id){return byId[id].cat!=="electrical";});
+  if(!ids.length){CH.state="idle";bot("Everything on order <b>"+o.no+"</b> is an electrical part, and electrical parts can't be returned.",[["Call the shop",function(){answer("phone");}],["Main menu",function(){menu();}]]);return;}
+  var enote=ids.length<all.length?" Electrical parts on this order can't be returned, so they're left off.":"";
   CH.ord=o;CH.state="items";
-  var ids=Object.keys(o.items);
-  if(ids.length===1){CH.sel[ids[0]]=true;bot("Found order <b>"+o.no+"</b>. You're returning the <b>"+esc(byId[ids[0]].name)+"</b>.");askReason();return;}
+  if(ids.length===1){CH.sel[ids[0]]=true;bot("Found order <b>"+o.no+"</b>. You're returning the <b>"+esc(byId[ids[0]].name)+"</b>."+enote);askReason();return;}
   var qrs=ids.map(function(id){return [byId[id].name+" (×"+o.items[id]+")",function(b){CH.sel[id]=!CH.sel[id];b.classList.toggle("sel",CH.sel[id]);},"toggle"];});
   qrs.push(["Continue →",function(b){var n=Object.keys(CH.sel).filter(function(k){return CH.sel[k];});
     if(!n.length){b.disabled=false;b.parentNode.querySelectorAll("button").forEach(function(x){x.disabled=false;});bot("Tap at least one part first.");return;}askReason();}]);
-  bot("Found order <b>"+o.no+"</b> for "+esc(o.co.name)+". Which parts are you returning? Tap each one, then Continue.",qrs);
+  bot("Found order <b>"+o.no+"</b> for "+esc(o.co.name)+"."+enote+" Which parts are you returning? Tap each one, then Continue.",qrs);
 }
 function askReason(){CH.state="reason";
   bot("What's the reason for the return?",[["Doesn't fit my vehicle",function(){setReason("fit");}],["Arrived damaged",function(){setReason("damaged");}],["Defective",function(){setReason("defective");}],["Ordered the wrong part",function(){setReason("wrong");}],["Changed my mind",function(){setReason("changed");}]]);}
@@ -1359,22 +1411,22 @@ function pickPhoto(){var used=false;function go(){if(used)return;used=true;finis
   bot("Choose a photo from your device. If you'd rather not, tap Skip.",[["Skip photo",go]]);}
 function finishEval(){
   var r=CH.reason,c=CH.cond,o=CH.ord;
-  if((r==="changed"||r==="wrong"||r==="fit")&&c==="installed"){CH.state="idle";
-    bot("Under the return policy, parts that have been installed can't be returned unless they're defective. If you think it's defective, I can start a warranty review instead."+POLICY_TAG,
-      [["It's defective, start a review",function(){CH.reason="defective";finishEval();}],["Call the shop",function(){answer("phone");}],["Main menu",function(){menu();}]]);return;}
-  var freeLabel=(r==="damaged"||r==="defective");
-  var review=(r==="defective"&&c==="installed");
+  if(c==="installed"){CH.state="idle";
+    bot("Parts can't be returned once they've been installed. If you think something is wrong with the part, call the shop and Dennis will talk it through.",
+      [["Call the shop",function(){answer("phone");}],["Main menu",function(){menu();}]]);return;}
+  var freeLabel=false;
+  var review=false;
   CH.state="confirm";
   var items=Object.keys(CH.sel).filter(function(k){return CH.sel[k];}).map(function(id){return esc(byId[id].name)+" ×"+o.items[id];}).join("<br>");
   var reasons={fit:"Doesn't fit my vehicle",damaged:"Arrived damaged",defective:"Defective",wrong:"Ordered the wrong part",changed:"Changed my mind"};
-  bot("Here's your return request:\n<b>Order:</b> "+o.no+"\n<b>Parts:</b><br>"+items+"\n<b>Reason:</b> "+reasons[r]+(review?"\n<b>Type:</b> Warranty review":"")+"\n<b>Return label:</b> "+(freeLabel?"Free (prepaid)":"Cost comes out of your refund")+"\n<b>Confirmation email:</b> "+esc(o.co.email),
+  bot("Here's your return request:\n<b>Order:</b> "+o.no+"\n<b>Parts:</b><br>"+items+"\n<b>Reason:</b> "+reasons[r]+(review?"\n<b>Type:</b> Warranty review":"")+"\n<b>Restocking fee:</b> 25% of the part price\n<b>Return shipping:</b> You pay, to the shop"+"\n<b>Confirmation email:</b> "+esc(o.co.email),
     [["Submit return request",function(){submitReturn(freeLabel,review,reasons[r]);}],["Cancel",function(){menu("No problem, nothing was submitted.");}]]);
 }
 function submitReturn(freeLabel,review,reasonTxt){
   var o=CH.ord,rma="ADB-RMA-"+Math.floor(10000+Math.random()*90000);CH.state="idle";
   var parts=Object.keys(CH.sel).filter(function(k){return CH.sel[k];}).map(function(id){return {name:byId[id].name,sku:byId[id].sku,qty:o.items[id]};});
   var steps=review?["We send the part details to the manufacturer for warranty review. Expect an email from us with the result.","<b>Don't ship anything yet.</b> If the review needs the part back, we email you a prepaid label.","Keep the part and its packaging until you hear from us."]
-   :["<b>Don't ship anything yet.</b> Watch for your return label by email.","Pack the part in its original packaging and write <b>"+rma+"</b> on a slip inside the box.","Ship it to the address on the label. Parts that came from our supplier may go back to the supplier's warehouse, not to the shop.","Your refund goes out after the part is received and inspected."];
+   :["Pack the part in its original packaging and write <b>"+rma+"</b> on a slip inside the box.","Ship it to "+SHOP_ADDR+". You pay return shipping.","Send it within 30 days of the shipping date.","Your refund, minus the 25% restocking fee, is issued once the part is in the shop's hands, within 30 days of purchase."];
   var instructionsHTML="<ol>"+steps.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>";
   bot("Your return request is in. Your return number is:<div class=\"rma\">"+rma+"</div>Next steps:"+instructionsHTML+POLICY_TAG,null,function(){
     var payload={to:o.co.email,name:o.co.name,phone:o.co.phone||"",vehicle:o.co.ymm||"",photo:CH.photo,orderNo:o.no,rma:rma,reason:reasonTxt,freeLabel:freeLabel,review:review,items:parts,steps:steps.map(function(x){return x.replace(/<[^>]+>/g,"");})};
