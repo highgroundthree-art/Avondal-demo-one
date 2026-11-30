@@ -637,9 +637,9 @@ footer.site .wrap{display:block}
       <div class="chipbar" id="chipBar"></div>
       <div class="vehicle-note" id="vehNote" hidden></div>
       <div class="lookup" id="lookup">
-        <b>Not sure which part fits?</b> Ask it the way you would at the counter, for example: <i>&ldquo;Which Uni air filter fits a 2022 Honda CRF450R?&rdquo;</i> You can search this way for any part. Then copy the part number into the search box above.
-        <div class="lookup-row"><input id="luQ" placeholder="Which Uni air filter fits a 2022 Honda CRF450R?" autocomplete="off"><button class="btn btn-light" id="luGo" type="button">Look it up</button></div>
-        <small>Opens a Google search in a new tab. Part numbers like <b>NU-4153ST</b> or <b>AF4153</b> both work in our search.</small>
+        <b>Not sure which part fits?</b> Ask it the way you would at the counter, for example: <i>&ldquo;Which Uni air filter fits a 2022 Honda CRF450R?&rdquo;</i> You can search this way for any part.
+        <div class="lookup-row"><input id="luQ" placeholder="Which Uni air filter fits a 2022 Honda CRF450R?" autocomplete="off"><button class="btn btn-light" id="luGo" type="button">Ask</button></div>
+        <small>Our parts assistant searches this store. Part numbers like <b>NU-4153ST</b> or <b>AF4153</b> work too.</small>
       </div>
 <div class="hl-box arriving"><div><b>More parts arriving daily.</b> New parts are added to the store every day.</div></div>
       <div class="hl-box ask"><div><b>Looking for something else?</b> Tell us your machine and the part or brand you want, and the shop will email you with price and availability.</div><button class="btn btn-shop" type="button" data-form="else">Request a part</button></div>
@@ -998,9 +998,9 @@ $("#veh").addEventListener("change",function(e){S.veh=e.target.value;renderShop(
 ["rYear","rMake","rType","rModel","rSys"].forEach(function(id,k){$("#"+id).addEventListener("change",function(e){
   var keys=["year","make","type","model","sys"];RIDE[keys[k]]=e.target.value;for(var j=k+1;j<keys.length;j++)RIDE[keys[j]]="";
   if(k<4)RIDE.sys="";renderRide();});});
-$("#luGo").addEventListener("click",function(){var t=$("#luQ").value.trim();
-  if(!t){var parts=[RIDE.year,RIDE.make?vehShort(RIDE.make):"",RIDE.model].filter(Boolean).join(" ");t=(RIDE.sys?catName(RIDE.sys).split(" ")[0]+" part":"which part")+(parts?" fits a "+parts:"");}
-  var a=document.createElement("a");a.href="https://www.google.com/search?q="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();});
+$("#luGo").addEventListener("click",function(){var t=$("#luQ").value.trim()||$("#luQ").placeholder;
+  if(!chatStarted){openChat({ask:t});return;}openChat();CH.state="idle";me(t);showFind(t);});
+$("#luQ").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("#luGo").click();}});
 $("#rFind").addEventListener("click",function(){if(!RIDE.year&&!RIDE.make){toast("Pick at least a year and make first.");return;}RIDE.active=true;S.cat="all";S.veh="any";renderShop();var g=$("#grid");if(g)g.scrollIntoView({behavior:"smooth",block:"start"});});
 $("#rReset").addEventListener("click",function(){RIDE={year:"",make:"",type:"",model:"",sys:"",active:false};renderShop();});
 $("#sort").addEventListener("change",function(e){S.sort=e.target.value;renderShop();});
@@ -1590,7 +1590,7 @@ function freeText(t){
 }
 function openChat(mode){
   $("#chat").classList.add("on");$("#chatFab").style.display="none";
-  if(!chatStarted){chatStarted=true;bot("Hi! I'm the parts assistant for "+esc(CONFIG.SHOP_NAME)+". Tell me what part you're looking for and I'll find it, or I can help with a return. No phone call needed.",null,function(){if(mode==="return")startReturn();else if(mode==="request")startRequest(S.q,"");else menu();});}
+  if(!chatStarted){chatStarted=true;bot("Hi! I'm the parts assistant for "+esc(CONFIG.SHOP_NAME)+". Tell me what part you're looking for and I'll find it, or I can help with a return. No phone call needed.",null,function(){if(mode==="return")startReturn();else if(mode==="request")startRequest(S.q,"");else if(mode&&mode.ask){CH.state="idle";me(mode.ask);showFind(mode.ask);}else menu();});}
   else if(mode==="return")startReturn();
   else if(mode==="request")startRequest(S.q,"");
   setTimeout(function(){var i=$("#chatTxt");if(i&&window.innerWidth>560)i.focus();},50);
