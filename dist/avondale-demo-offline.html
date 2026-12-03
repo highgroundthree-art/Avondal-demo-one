@@ -750,6 +750,7 @@ var IC={
  wheels:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="16" stroke-dasharray="4 3"/><circle cx="32" cy="32" r="4" fill="currentColor"/><path d="M32 16v12M32 36v12M16 32h12M36 32h12"/></svg>',
  accessories:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M12 40c0-12 9-22 20-22s20 10 20 22z"/><path d="M8 40h48v6H8zM32 18v-6"/><path d="M20 32h24"/></svg>'
 };
+IC.exhaust=IC.engine;
 IC.fuel=IC.engine;
 var SVC=[
  ["Routine Maintenance","Oil Changes, Tire and Tube Replacement, Fluid Checks & Filter Replacements.","svc-routine"],
@@ -781,7 +782,7 @@ var HOURLY=[
  ["Paintwork","$100/h",["Paintwork for anything is $100/hour and billed hourly, with a minimum of 5 hours."]]
 ];
 var CATS=[
- ["engine","Engine & Top End"],["fuel","Fuel System"],["brakes","Brakes"],["suspension","Suspension & Steering"],["electrical","Electrical"],
+ ["engine","Engine & Top End"],["exhaust","Exhaust & Related Parts"],["fuel","Fuel System"],["brakes","Brakes"],["suspension","Suspension & Steering"],["electrical","Electrical"],
  ["drivetrain","Drivetrain & Chain"],["filters","Filters, Oil & Fluids"],["controls","Controls & Cables"],["wheels","Tires & Wheels"],["accessories","Accessories & Protection"]
 ];
 var VEH=[
@@ -815,7 +816,7 @@ var P=[
  [39,"Honda Carburetor (replaces 16100-HN7-013)","CK9224","Quad Logic",175.59,"fuel",["honda"],"Complete carburetor, replaces Honda 16100-HN7-013."],
  [40,"Kawasaki Carburetor (replaces 15003-1080)","CK9127","Quad Logic",69.95,"fuel",["kawasaki"],"Complete carburetor, replaces Kawasaki 15003-1080 / 15001-1382."],
  [59,"JE Pistons Piston Kit 98.00mm","PK305X","Pro X",78.75,"engine",["honda"],"Fits: Honda TRX450R 2006–09. 98.00mm bore, dome piston."],
- [61,"Vertex Exhaust Gasket Kit 823136","EG3136","Vertex",9.88,"engine",["honda"],"Fits: Honda SXS1000 Pioneer 2016–20."],
+ [61,"Vertex Exhaust Gasket Kit 823136","EG3136","Vertex",9.88,"exhaust",["honda"],"Fits: Honda SXS1000 Pioneer 2016–20."],
  [62,"Cometic Gasket Kit, Polaris","GKP001C","Cometic Gasket",25.45,"engine",["polaris"],"Polaris gasket kit. See supplier listing for model."],
  [55,"Petcock (PC002), Honda","PC002","Cycle Pro",19.52,"fuel",["honda"],"Honda fuel petcock. Confirm model."],
  [20,"Sprocket, 420 Chain, 12T","CSP031212","MoGo",16.99,"drivetrain",["chinese"],"Front sprocket for 420 chain, 12 tooth."],
@@ -942,16 +943,17 @@ function fitBadge(p,full){
 }
 /* ---------- pick your ride (5 layers: Year, Make, Model, Category, Subcategory; Dennis #59) ---------- */
 var RIDE={year:"",make:"",model:"",sys:"",sub:"",active:false};
-var SUBRULES={
- brakes:[[/pad/i,"Brake pads"],[/shoe/i,"Brake shoes"],[/rotor/i,"Brake rotors"],[/./,"Brake assemblies"]],
- controls:[[/cable/i,"Cables"],[/lever/i,"Levers"],[/grip/i,"Hand grips"]],
+var SUBRULES={ /* sub-menu names from Dennis's price sheet, tab "11.23.26" (12/2) */
+ brakes:[[/pad|shoe|heavy duty brake/i,"Brake Pads & Shoes"],[/rotor|drum/i,"Brake Rotors & Drums"],[/master|caliper/i,"Master Cylinders & Calipers"],[/./,"Brake Rebuild Parts"]],
+ controls:[[/cable/i,"Cables"],[/lever/i,"Levers"],[/grip/i,"Hand Grips"]],
  drivetrain:[[/sprocket/i,"Sprockets"],[/axle/i,"Axles"],[/chain/i,"Chains"]],
- electrical:[[/battery/i,"Batteries"],[/spark plug/i,"Spark plugs"],[/coil|cdi/i,"Ignition (coils, CDI)"],[/switch/i,"Switches"],[/regulator|rectifier|stator/i,"Charging system"],[/starter/i,"Starters"]],
- engine:[[/gasket/i,"Gaskets"],[/piston/i,"Pistons"]],
- filters:[[/air filter/i,"Air filters"],[/oil|lube/i,"Oils & lubricants"]],
- fuel:[[/carb/i,"Carburetors"],[/petcock/i,"Petcocks"]],
- suspension:[[/ball joint/i,"Ball joints"],[/bearing/i,"Bearings"],[/tie rod/i,"Tie rods"]],
- wheels:[[/tire/i,"Tires"],[/bearing/i,"Wheel bearings"]]
+ electrical:[[/spark plug/i,"Spark Plugs"],[/cdi|controller/i,"CDI Boxes & Ignition Controllers"],[/points|condens/i,"Points & Condensers"],[/coil/i,"Ignition Coils"],[/charger/i,"Battery Chargers"],[/battery/i,"Batteries"],[/regulator|rectifier|stator/i,"Charging System, Stators & Voltage Regulators"],[/starter/i,"Starters"],[/switch/i,"Universal & Ignition Switches"]],
+ engine:[[/complete engine/i,"Complete Engines"],[/gasket|seal/i,"Engine Gasket & Seal Kits"],[/head|cam|valve/i,"Cylinder Heads, Camshafts & Valvetrain"],[/piston|cylinder/i,"Cylinder Assemblies & Piston Kits"],[/crank/i,"Crankshaft & Related Parts"]],
+ exhaust:[[/gasket|seal/i,"Exhaust Seals & Gaskets"],[/./,"Exhaust Components"]],
+ filters:[[/air filter/i,"Air Filters"],[/oil|lube/i,"Oils & Lubricants"]],
+ fuel:[[/carb|petcock|valve/i,"Carburetors & Fuel Tank Valves (Petcock)"]],
+ suspension:[[/tie rod|steering stem/i,"Steering"],[/./,"Suspension"]],
+ wheels:[[/tire/i,"Tires"],[/bearing/i,"Wheel Bearings"]]
 };
 function subOf(p){var r=SUBRULES[p.cat]||[];for(var i=0;i<r.length;i++)if(r[i][0].test(p.name))return r[i][1];return "Other";}
 function rideRows(){var out=[];PRODUCTS.forEach(function(p){(p.fits||[]).forEach(function(f){out.push({p:p,make:f[0],type:f[1],model:f[2],y1:f[3],y2:f[4]});});});return out;}
