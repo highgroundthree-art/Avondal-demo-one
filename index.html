@@ -616,9 +616,9 @@ footer.site .wrap{display:block}
         <div class="ride-grid">
           <label><span>1 · Year</span><select id="rYear"></select></label>
           <label><span>2 · Make</span><select id="rMake" disabled></select></label>
-          <label><span>3 · Type</span><select id="rType" disabled></select></label>
-          <label><span>4 · Model</span><select id="rModel" disabled></select></label>
-          <label><span>5 · System</span><select id="rSys" disabled></select></label>
+          <label><span>3 · Model</span><select id="rModel" disabled></select></label>
+          <label><span>4 · Category</span><select id="rSys" disabled></select></label>
+          <label><span>5 · Subcategory</span><select id="rSub" disabled></select></label>
         </div>
         <div class="ride-btns"><button class="btn btn-shop" id="rFind" type="button">Find it</button><button class="btn btn-light" id="rReset" type="button">Start over</button></div>
       </div>
@@ -915,7 +915,7 @@ function filtered(){
     if(!prodVisible(p))return false;
     if(S.cat!=="all"&&p.cat!==S.cat)return false;
     if(!fitsVeh(p,S.veh))return false;
-    if(RIDE.active){if(!fitsRide(p))return false;if(RIDE.sys&&p.cat!==RIDE.sys)return false;}
+    if(RIDE.active){if(!fitsRide(p))return false;if(RIDE.sys&&p.cat!==RIDE.sys)return false;if(RIDE.sub&&subOf(p)!==RIDE.sub)return false;}
     if(q&&pnMatch(p,q))return true;
     if(q){var hay=(p.name+" "+catName(p.cat)+" "+p.desc+" "+p.sku).toLowerCase();
       var terms=q.split(/\s+/);for(var i=0;i<terms.length;i++){if(hay.indexOf(terms[i])<0)return false;}}
@@ -939,11 +939,23 @@ function fitBadge(p,full){
   if(!full&&t.length>70)t=t.slice(0,67)+"…";
   return '<span class="fit fits">'+esc(t)+'</span>';
 }
-/* ---------- pick your ride (5 layers) ---------- */
-var RIDE={year:"",make:"",type:"",model:"",sys:"",active:false};
+/* ---------- pick your ride (5 layers: Year, Make, Model, Category, Subcategory; Dennis #59) ---------- */
+var RIDE={year:"",make:"",model:"",sys:"",sub:"",active:false};
+var SUBRULES={
+ brakes:[[/pad/i,"Brake pads"],[/shoe/i,"Brake shoes"],[/rotor/i,"Brake rotors"],[/./,"Brake assemblies"]],
+ controls:[[/cable/i,"Cables"],[/lever/i,"Levers"],[/grip/i,"Hand grips"]],
+ drivetrain:[[/sprocket/i,"Sprockets"],[/axle/i,"Axles"],[/chain/i,"Chains"]],
+ electrical:[[/battery/i,"Batteries"],[/spark plug/i,"Spark plugs"],[/coil|cdi/i,"Ignition (coils, CDI)"],[/switch/i,"Switches"],[/regulator|rectifier|stator/i,"Charging system"],[/starter/i,"Starters"]],
+ engine:[[/gasket/i,"Gaskets"],[/piston/i,"Pistons"]],
+ filters:[[/air filter/i,"Air filters"],[/oil|lube/i,"Oils & lubricants"]],
+ fuel:[[/carb/i,"Carburetors"],[/petcock/i,"Petcocks"]],
+ suspension:[[/ball joint/i,"Ball joints"],[/bearing/i,"Bearings"],[/tie rod/i,"Tie rods"]],
+ wheels:[[/tire/i,"Tires"],[/bearing/i,"Wheel bearings"]]
+};
+function subOf(p){var r=SUBRULES[p.cat]||[];for(var i=0;i<r.length;i++)if(r[i][0].test(p.name))return r[i][1];return "Other";}
 function rideRows(){var out=[];PRODUCTS.forEach(function(p){(p.fits||[]).forEach(function(f){out.push({p:p,make:f[0],type:f[1],model:f[2],y1:f[3],y2:f[4]});});});return out;}
 function yearOk(r,y){if(!y)return true;if(!r.y1)return true;return +y>=r.y1&&+y<=r.y2;}
-function rideMatch(r){return yearOk(r,RIDE.year)&&(!RIDE.make||r.make===RIDE.make)&&(!RIDE.type||r.type===RIDE.type)&&(!RIDE.model||r.model===RIDE.model);}
+function rideMatch(r){return yearOk(r,RIDE.year)&&(!RIDE.make||r.make===RIDE.make)&&(!RIDE.model||r.model===RIDE.model);}
 function opt(v,l,sel){return '<option value="'+esc(v)+'"'+(v===sel?" selected":"")+'>'+esc(l)+'</option>';}
 function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i;});}
 function renderRide(){
@@ -953,17 +965,17 @@ function renderRide(){
   var r1=rows.filter(function(r){return yearOk(r,RIDE.year);});
   var makes=uniq(r1.map(function(r){return r.make;})).sort(function(a,b){return vehShort(a).localeCompare(vehShort(b));});
   var mk=$("#rMake");mk.disabled=!RIDE.year;mk.innerHTML=opt("","Select make",RIDE.make)+makes.map(function(m){return opt(m,vehShort(m),RIDE.make);}).join("");
-  var r2=r1.filter(function(r){return !RIDE.make||r.make===RIDE.make;});
-  var types=uniq(r2.map(function(r){return r.type;})).sort();
-  var ty=$("#rType");ty.disabled=!RIDE.make;ty.innerHTML=opt("","Select type",RIDE.type)+types.map(function(t){return opt(t,t,RIDE.type);}).join("");
-  var r3=r2.filter(function(r){return !RIDE.type||r.type===RIDE.type;});
+  var r3=r1.filter(function(r){return !RIDE.make||r.make===RIDE.make;});
   var models=uniq(r3.map(function(r){return r.model;})).sort();
-  var mo=$("#rModel");mo.disabled=!RIDE.type;mo.innerHTML=opt("","Select model",RIDE.model)+models.map(function(m){return opt(m,m,RIDE.model);}).join("");
+  var mo=$("#rModel");mo.disabled=!RIDE.make;mo.innerHTML=opt("","Select model",RIDE.model)+models.map(function(m){return opt(m,m,RIDE.model);}).join("");
   var r4=r3.filter(function(r){return !RIDE.model||r.model===RIDE.model;});
-  var cats=uniq(r4.map(function(r){return r.p.cat;})).concat(uniq(PRODUCTS.filter(function(p){return p.fit==="u";}).map(function(p){return p.cat;})));cats=uniq(cats);
-  var sy=$("#rSys");sy.disabled=!RIDE.model;sy.innerHTML=opt("","All systems",RIDE.sys)+CATS.filter(function(c){return cats.indexOf(c[0])>=0;}).map(function(c){return opt(c[0],c[1],RIDE.sys);}).join("");
+  var pool=uniq(r4.map(function(r){return r.p;}).concat(PRODUCTS.filter(function(p){return p.fit==="u";})));
+  var cats=uniq(pool.map(function(p){return p.cat;}));
+  var sy=$("#rSys");sy.disabled=!RIDE.model;sy.innerHTML=opt("","All categories",RIDE.sys)+CATS.filter(function(c){return cats.indexOf(c[0])>=0;}).map(function(c){return opt(c[0],c[1],RIDE.sys);}).join("");
+  var subs=uniq(pool.filter(function(p){return p.cat===RIDE.sys;}).map(subOf)).sort();
+  var sb=$("#rSub");sb.disabled=!RIDE.sys;sb.innerHTML=opt("","All subcategories",RIDE.sub)+subs.map(function(x){return opt(x,x,RIDE.sub);}).join("");
 }
-function rideLabel(){var mk=RIDE.make?vehShort(RIDE.make):"";return [RIDE.year,mk,RIDE.model].filter(Boolean).join(" ")+(RIDE.type&&!RIDE.model?" "+RIDE.type:"");}
+function rideLabel(){var mk=RIDE.make?vehShort(RIDE.make):"";return [RIDE.year,mk,RIDE.model].filter(Boolean).join(" ");}
 function fitsRide(p){if(p.fit==="u")return true;if(!p.fits)return false;return p.fits.some(function(f){return rideMatch({make:f[0],type:f[1],model:f[2],y1:f[3],y2:f[4]});});}
 function renderShop(){
   var vs=$("#veh");
@@ -977,9 +989,9 @@ function renderShop(){
   var vn=$("#vehNote");vn.hidden=false;
   renderRide();
   if(RIDE.active){
-    vn.innerHTML="<b>Showing parts that fit your "+esc(rideLabel())+"</b>"+(RIDE.sys?" ("+esc(catName(RIDE.sys))+")":"")+", plus universal items. Check the <b>Fits</b> line on each part before you order. You choose the part for your machine.";
+    vn.innerHTML="<b>Showing parts that fit your "+esc(rideLabel())+"</b>"+(RIDE.sys?" ("+esc(catName(RIDE.sys))+(RIDE.sub?" · "+esc(RIDE.sub):"")+")":"")+", plus universal items. Check the <b>Fits</b> line on each part before you order. You choose the part for your machine.";
   } else {
-    vn.innerHTML="<b>Find parts that fit:</b> use <b>Pick Your Ride</b> above. Choose your year, make, type, model and system, then tap <b>Find it</b>. Each part lists what it fits, so you choose the right part for your machine.";
+    vn.innerHTML="<b>Find parts that fit:</b> use <b>Pick Your Ride</b> above. Choose your year, make, model, category and subcategory, then tap <b>Find it</b>. Each part lists what it fits, so you choose the right part for your machine.";
   }
   var list=filtered();
   $("#count").textContent=list.length+" part"+(list.length===1?"":"s")+(S.q?' matching "'+S.q+'"':"");
@@ -994,14 +1006,14 @@ function card(p){
 }
 var qT;$("#q").addEventListener("input",function(e){clearTimeout(qT);var v=e.target.value;qT=setTimeout(function(){S.q=v;renderShop();},120);});
 $("#veh").addEventListener("change",function(e){S.veh=e.target.value;renderShop();});
-["rYear","rMake","rType","rModel","rSys"].forEach(function(id,k){$("#"+id).addEventListener("change",function(e){
-  var keys=["year","make","type","model","sys"];RIDE[keys[k]]=e.target.value;for(var j=k+1;j<keys.length;j++)RIDE[keys[j]]="";
-  if(k<4)RIDE.sys="";renderRide();});});
+["rYear","rMake","rModel","rSys","rSub"].forEach(function(id,k){$("#"+id).addEventListener("change",function(e){
+  var keys=["year","make","model","sys","sub"];RIDE[keys[k]]=e.target.value;for(var j=k+1;j<keys.length;j++)RIDE[keys[j]]="";
+  renderRide();});});
 $("#luGo").addEventListener("click",function(){var t=$("#luQ").value.trim()||$("#luQ").placeholder;
   if(!chatStarted){openChat({ask:t});return;}openChat();CH.state="idle";me(t);showFind(t);});
 $("#luQ").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("#luGo").click();}});
 $("#rFind").addEventListener("click",function(){if(!RIDE.year&&!RIDE.make){toast("Pick at least a year and make first.");return;}RIDE.active=true;S.cat="all";S.veh="any";renderShop();var g=$("#grid");if(g)g.scrollIntoView({behavior:"smooth",block:"start"});});
-$("#rReset").addEventListener("click",function(){RIDE={year:"",make:"",type:"",model:"",sys:"",active:false};renderShop();});
+$("#rReset").addEventListener("click",function(){RIDE={year:"",make:"",model:"",sys:"",sub:"",active:false};renderShop();});
 $("#sort").addEventListener("change",function(e){S.sort=e.target.value;renderShop();});
 document.addEventListener("click",function(e){
   var t=e.target.closest("[data-cat],[data-add],[data-open],[data-clear],[data-close],[data-inc],[data-dec],[data-rm],[data-go]");
