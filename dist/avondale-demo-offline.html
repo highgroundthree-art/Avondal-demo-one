@@ -171,6 +171,8 @@ footer.site a{color:#d8dbe0}
 .add{background:var(--orange);color:#fff;border:0;border-radius:8px;padding:9px 13px;font-weight:700;font-size:14px}
 .add:hover{background:var(--orange-d)}
 .add.added{background:var(--green)}
+.add.avail{background:#5a5a5a;font-size:12px;padding-left:10px;padding-right:10px}
+.prow:has(.avail){flex-wrap:wrap;gap:6px}
 .empty{background:var(--card);border-radius:var(--r);padding:30px;text-align:center;color:var(--muted)}
 
 /* drawer & modal */
@@ -821,7 +823,7 @@ var P=[
  [55,"Petcock (PC002), Honda","PC002","Cycle Pro",19.52,"fuel",["honda"],"Honda fuel petcock. Confirm model."],
  [20,"Sprocket, 420 Chain, 12T","CSP031212","MoGo",16.99,"drivetrain",["chinese"],"Front sprocket for 420 chain, 12 tooth."],
  [34,"CFMOTO CV Axle Assembly","AX79006","Wide Open Axles",159.50,"drivetrain",["cfmoto"],"Wide Open CV axle for CFMOTO ATV/UTV. Confirm position and model."],
- [21,"Clutch Cable, Honda TRX450R","CB2405A","All Balls Racing",11.83,"controls",["honda"],"Fits: Honda TRX450R 2004–08."],
+ [21,"Clutch Cable (universal, by length)","CB2405A","All Balls Racing",11.83,"controls","u","Universal clutch cable. Choose it by cable length: measure your old cable before ordering."],
  [23,"Throttle Cable (CB1095A)","CB1095A","All Balls Racing",35.92,"controls",[],"Throttle cable. See supplier listing for fitment."],
  [24,"Throttle Cable, T1 Style 27in","CCB275","MoGo",18.99,"controls",["chinese"],"T1-style throttle cable, 27 inches."],
  [47,"Brake Lever, Right Hand","CBL0501R","MoGo",14.99,"controls",["chinese"],"Right-hand brake lever."],
@@ -840,10 +842,12 @@ var VTYPE={"4": "any", "6": "any", "12": "atv", "13": "any", "63": "atv", "14": 
 var FITDATA={"12": [["arcticcat", "ATV", "90 Y-12 Youth", 2002, 2005], ["canam", "ATV", "DS 70 Mini", 2008, 2015], ["polaris", "ATV", "Outlaw 50 (rear)", 2016, 2018], ["polaris", "ATV", "90 2x4", 2001, 2015]], "63": [["canam", "UTV", "Commander 1000 DPS", 2011, 2017], ["canam", "UTV", "Commander 1000 LTD", 2012, 2017]], "14": [["honda", "Dirt bike", "CRF450", 2019, 2019]], "64": [["honda", "ATV", "TRX420 Rancher", 2007, 2013]], "15": [["kawasaki", "Dirt bike", "KLR250", 1985, 1985]], "0": [["polaris", "ATV", "Sportsman 400", null, null]], "38": [["kawasaki", "Dirt bike", "KLX650", 1993, 1996]], "49": [["chinese", "Scooter / pit bike", "GY6 150cc", null, null]], "59": [["honda", "ATV", "TRX450R", 2006, 2009]], "61": [["honda", "UTV", "Pioneer 1000 (SXS1000)", 2016, 2020]], "21": [["honda", "ATV", "TRX450R", 2004, 2008]], "27": [["kawasaki", "ATV", "KFX", 2003, 2003]], "28": [["honda", "ATV", "TRX250X / TRX250EX Sportrax", 2001, 2021]], "42": [["honda", "ATV", "TRX400EX", 1999, 2008], ["honda", "ATV", "TRX400X", 2009, 2014]], "30": [["canam", "ATV", "Outlander / Renegade (G2)", null, null]]};
 var HEAVY=[10, 34, 25, 30];
 var PRODUCTS=P.map(function(p,i){return {id:"p"+i,fits:FITDATA[p[0]]||null,heavy:HEAVY.indexOf(p[0])>=0,vt:VTYPE[p[0]]||"any",sku:p[2],brand:p[3],name:p[1],cat:p[5],price:p[4],fit:p[6],desc:p[7],rank:i,img:(window.__PARTIMG&&__PARTIMG["jm"+p[0]])||"images/parts/jm"+p[0]+".jpg"};});
+/* #66 (Dennis, price sheet 11.23.26): "Customer to submit request for availability" */
+var AVAIL_ONLY=["PL143","PL223","CDI8848"];
 var PRICES={"CBD0402": [20.99, 19.82, 18.73], "CBD0416": [20.99, 19.82, 18.73], "BS151J": [25.99, 23.65, 22.35], "BD120S": [30.95, 25.93, 24.51], "BR896": [66.42, 51.8, 48.96], "AF4149": [32.95, 24.48, 23.13], "AF4142": [35.95, 28.87, 27.28], "AF2357": [13.95, 10.36, 9.79], "UFF100": [14.67, 12.03, 11.36], "KL8090": [21.95, 21.12, 19.96], "PL223": [4.96, 4.13, 3.91], "PL222": [11.49, 8.94, 8.45], "PL115": [14.66, 12.22, 11.55], "ST509": [128.73, 113.28, 107.05], "REG3": [52.8, 45.44, 42.94], "CCL0304": [27.99, 24.95, 23.57], "CKS0600": [15.99, 14.29, 13.5], "CK9224": [169.95, 143.1, 135.23], "CK9127": [69.95, 63.21, 59.73], "PK305X": [78.75, 64.94, 61.36], "EG3136": [9.88, 7.71, 7.29], "GKP001C": [25.45, 23.63, 22.33], "PC002": [19.52, 12.94, 12.22], "CSP031212": [16.99, 14.95, 14.13], "CB2405A": [11.83, 9.23, 8.72], "CCB275": [18.99, 16.84, 15.91], "CBL0501R": [14.99, 13.65, 12.9], "M5403R": [7.5, 5.53, 5.22], "M5401B": [6.95, 5.42, 5.12], "SB500": [58.08, 45.3, 42.81], "BJ601": [32.99, 25.73, 24.31], "BJ303": [48.22, 37.61, 35.54], "SKIT53A": [69.58, 54.27, 51.29], "D251012": [165.5, 129.49, 122.37], "BK151": [27.38, 22.65, 21.4]};/* Dennis's price file 11/22/2026: [retail, regular sell, Black Friday/Christmas] */
 var SALE={start:"2026-11-27",end:"2026-12-25",preview:false};
 function saleOn(){if(SALE.preview)return true;var d=new Date().toISOString().slice(0,10);return d>=SALE.start&&d<=SALE.end;}
-PRODUCTS.forEach(function(p){var x=PRICES[p.sku];p.retail=x?x[0]:p.price;p.regular=x?x[1]:p.price;p.bf=x?x[2]:null;p.fromDennis=!!x;
+PRODUCTS.forEach(function(p){p.avail=AVAIL_ONLY.indexOf(p.sku)>=0;var x=PRICES[p.sku];p.retail=x?x[0]:p.price;p.regular=x?x[1]:p.price;p.bf=x?x[2]:null;p.fromDennis=!!x;
   Object.defineProperty(p,"price",{get:function(){return (saleOn()&&this.bf)?this.bf:this.regular;},configurable:true});});
 function priceHTML(p,big){var cur=p.price,was=(saleOn()&&p.bf)?p.regular:p.retail;
   if(saleOn()&&p.bf)return money(cur)+' <s class="was">'+money(p.regular)+'</s><small class="saletag">Black Friday</small>';
@@ -1005,7 +1009,7 @@ function card(p){
   var inC=S.cart[p.id];
   return '<article class="pcard"><button class="pimg'+(p.img?' has-img':'')+'" data-open="'+p.id+'" aria-label="View '+esc(p.name)+'">'+pic(p)+(p.img?'':'<span class="ph">Photo placeholder</span>')+'</button>'+
    '<div class="pbody"><div class="pcat">'+esc(p.brand)+' · '+esc(p.sku)+'</div><button class="pname" data-open="'+p.id+'">'+esc(p.name)+'</button>'+fitBadge(p)+
-   '<div class="prow"><div class="price">'+priceHTML(p)+'</div><button class="add'+(inC?" added":"")+'" data-add="'+p.id+'">'+(inC?"✓ In cart":"Add")+'</button></div></div></article>';
+   '<div class="prow"><div class="price">'+priceHTML(p)+'</div><button class="add'+(inC?" added":"")+(p.avail?" avail":"")+'" data-add="'+p.id+'">'+(p.avail?"Check availability":(inC?"✓ In cart":"Add"))+'</button></div></div></article>';
 }
 var qT;$("#q").addEventListener("input",function(e){clearTimeout(qT);var v=e.target.value;qT=setTimeout(function(){S.q=v;renderShop();},120);});
 $("#veh").addEventListener("change",function(e){S.veh=e.target.value;renderShop();});
@@ -1048,7 +1052,7 @@ function openProduct(id){
    '<div class="pcat">'+esc(catName(p.cat))+'</div><h2>'+esc(p.name)+'</h2>'+fitBadge(p,true)+
    '<p>'+esc(p.desc)+'</p><div class="kv"><div><b>Brand:</b> '+esc(p.brand)+'</div><div><b>Part #:</b> '+esc(p.sku)+'</div><div><b>Listed for:</b> '+esc(listed)+'</div><div><b>Availability:</b> confirmed when the order is placed.</div><div><b>Fitment:</b> supplier listing. The shop confirms it fits your machine before ordering.</div></div>'+
    '<div class="price" style="font-size:26px;margin:10px 0">'+priceHTML(p,true)+'</div>'+
-   '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="qty"><button id="mq-" aria-label="Less">−</button><span id="mq">1</span><button id="mq+" aria-label="More">+</button></div><button class="btn btn-primary" id="mAdd">Add to cart</button></div></div></div>';
+   '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="qty"><button id="mq-" aria-label="Less">−</button><span id="mq">1</span><button id="mq+" aria-label="More">+</button></div><button class="btn btn-primary" id="mAdd">'+(p.avail?"Check availability":"Add to cart")+'</button></div>'+(p.avail?'<p class="note" style="margin-top:8px">Stock on this part is limited. Send a request and the shop will email you with availability before you order.</p>':'')+'</div></div>';
   var q=1;
   document.getElementById("mq-").onclick=function(){q=Math.max(1,q-1);$("#mq").textContent=q;};
   document.getElementById("mq+").onclick=function(){q=Math.min(20,q+1);$("#mq").textContent=q;};
@@ -1060,7 +1064,7 @@ $("#pModal").addEventListener("click",function(e){if(e.target===this)closeAll();
 /* ---------- cart ---------- */
 function cartCount(){var n=0;for(var k in S.cart)n+=S.cart[k];return n;}
 function subtotal(){var s=0;for(var k in S.cart)s+=byId[k].price*S.cart[k];return Math.round(s*100)/100;}
-function addToCart(id,q){track("add_to_cart",{currency:"USD",value:byId[id].price*q,items:[{item_id:byId[id].sku,item_name:byId[id].name,quantity:q}]});S.cart[id]=Math.min(20,(S.cart[id]||0)+q);persist();updateCart();if($("#v-shop").classList.contains("on"))renderShop();toast("Added to cart: "+byId[id].name);}
+function addToCart(id,q){if(byId[id]&&byId[id].avail){askAvail(byId[id]);return;}track("add_to_cart",{currency:"USD",value:byId[id].price*q,items:[{item_id:byId[id].sku,item_name:byId[id].name,quantity:q}]});S.cart[id]=Math.min(20,(S.cart[id]||0)+q);persist();updateCart();if($("#v-shop").classList.contains("on"))renderShop();toast("Added to cart: "+byId[id].name);}
 function setQty(id,q){if(q<=0)delete S.cart[id];else S.cart[id]=Math.min(20,q);persist();updateCart();if($("#v-shop").classList.contains("on"))renderShop();if($("#v-checkout").classList.contains("on")){if(cartCount()===0){closeAll();location.hash="#shop";}else renderSummary();}}
 function lineHTML(id,editable){var p=byId[id],q=S.cart[id];
   return '<div class="line"><div class="thumb">'+pic(p)+'</div><div><div class="nm">'+esc(p.name)+'</div><div class="sku">'+p.sku+(editable?'':' · Qty '+q)+'</div>'+
@@ -1327,6 +1331,7 @@ var RQ={
  sprocket:{title:"Request a custom sprocket",intro:"Custom sprockets for most applications, including antique motorcycles. Lead time is 1–3 weeks (older or rare bikes can take longer). Priced by application. Never discounted, and no returns on custom sprockets.",
   fields:[["rqFirst","First name",1],["rqLast","Last name",1],["rqEmail","Email (so the shop can send your price)",1,"email"],["rqPhone","Phone (optional)",0,"tel"],["rqYear","Year",1],["rqMake","Make",1],["rqModel","Model",1],["rqFront","Front sprocket tooth count",1],["rqRear","Rear sprocket tooth count",1],["rqChain","Chain size (e.g. 520, 530)",1],["rqLinks","Number of links in the chain (if known)",0]]}
 };
+function askAvail(p){closeAll();openForm("else");var el=document.getElementById("rqPart");if(el)el.value="Availability check: "+p.name+" ("+p.sku+")";}
 function openForm(kind){var F=RQ[kind];
   $("#pBox").innerHTML='<button class="x" data-close aria-label="Close">&times;</button><div class="rq"><h2>'+F.title+'</h2><p style="color:var(--muted)">'+F.intro+'</p><div class="fgrid">'+
    F.fields.map(function(x){return '<label class="f'+(x[4]?' full':'')+'">'+x[1]+(x[2]?' <span class="req">*</span>':'')+'<input id="'+x[0]+'" type="'+(x[3]||"text")+'" autocomplete="off"></label>';}).join("")+
@@ -1569,6 +1574,7 @@ function showFind(text){
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-chatadd]");if(!b)return;
   var id=b.dataset.chatadd;if(b.classList.contains("added"))return;
+  if(byId[id].avail){bot("<b>"+esc(byId[id].name)+"</b> is limited stock, so the shop checks availability first.");startRequest("Availability check: "+byId[id].name+" ("+byId[id].sku+")");return;}
   addToCart(id,1);b.classList.add("added");b.textContent="✓ Added";
   bot("Added <b>"+esc(byId[id].name)+"</b> to your cart ("+cartCount()+" item"+(cartCount()===1?"":"s")+").",[["Check out now",function(){closeChat();location.hash="#checkout";}],["Keep looking",function(){CH.state="find";bot("What else do you need?");}]]);});
 function startRequest(text,veh){CH.req={part:text,veh:veh||""};
