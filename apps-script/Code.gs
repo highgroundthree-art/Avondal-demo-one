@@ -82,7 +82,7 @@ function returnMail_(d) {
     '<div style="border:2px dashed #f26a1b;border-radius:8px;padding:10px 14px;font-size:20px;letter-spacing:1px;margin:12px 0"><b>Return # ' + esc_(d.rma) + '</b></div>' +
     '<p><b>Order:</b> ' + esc_(d.orderNo) + '<br><b>Reason:</b> ' + esc_(d.reason) +
     (d.review ? '<br><b>Type:</b> Warranty review' : '') +
-    '<br><b>Return terms:</b> ' + (d.freeLabel ? 'Free, prepaid label on the way' : 'You pay return shipping to the shop (11346 W. Buchanan St, Avondale, AZ 85323). A 25% restocking fee applies.') + '</p>' +
+    '<br><b>Return terms:</b> ' + (d.freeLabel ? 'Free, prepaid label on the way' : 'You pay return shipping to the shop (11346 W. Buchanan St, Avondale, AZ 85323). A 50% restocking fee applies, and the part must be shipped insured and arrive undamaged.') + '</p>' +
     '<p><b>Parts:</b></p><ul>' + items + '</ul>' +
     '<p><b>Next steps:</b></p><ol>' + steps + '</ol>' +
     '<p>Questions? Reply to this email or call ' + CONFIG.SHOP_PHONE + '.</p>';
@@ -124,7 +124,7 @@ function orderTicket_(d) {
     ['VIN / frame #', esc_(d.vin || 'not given')],
     ['Customer notes', esc_(d.notes || 'none')],
     ['Paid', money_(total) + ' · ' + esc_(d.payment)],
-    ['Promos', (d.freeShip ? 'FREE SHIPPING (order over $175, items under 10 lb)' : 'Shipping charged') + (d.gift ? ' · FREE foam filter oil (order over $250)' : '')],
+    ['Promos', (d.freeShip ? 'FREE SHIPPING (order over $200, items under 10 lb)' : 'Shipping charged') + (d.gift ? ' · FREE foam filter oil (order over $250)' : '')],
     ['Fitment', d.ownFit ? 'Customer confirmed the parts fit their machine (their responsibility)' : 'Not confirmed by customer']
   ], itemTable_(items, true), [
     d.gift ? 'Add the free foam filter oil (UFF100) to the supplier order' : 'Review the parts and the vehicle above',
@@ -177,7 +177,7 @@ function returnTicket_(d) {
     ['Vehicle', esc_(d.vehicle || 'not given')],
     ['Reason', esc_(d.reason)],
     ['Damage photo', d.photo ? 'Customer attached one in the chat (not included in the demo)' : 'none'],
-    ['Return label', d.freeLabel ? 'FREE: shop or supplier pays' : 'Customer pays return shipping. Deduct the 25% restocking fee from the refund']
+    ['Return label', d.freeLabel ? 'FREE: shop or supplier pays' : 'Customer pays insured return shipping. Deduct the 50% restocking fee from the refund. Check the customer emailed photos of the undamaged part first']
   ], itemTable_(items, false), [
     'Approve or deny under the shop\'s return policy',
     d.review ? 'Start the warranty claim with ' + CONFIG.SUPPLIER : 'Ask ' + CONFIG.SUPPLIER + ' for a return authorization',

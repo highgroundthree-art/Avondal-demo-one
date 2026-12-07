@@ -624,7 +624,7 @@ footer.site .wrap{display:block}
         </div>
         <div class="ride-btns"><button class="btn btn-shop" id="rFind" type="button">Find it</button><button class="btn btn-light" id="rReset" type="button">Start over</button></div>
       </div>
-      <div class="promo-strip">Free shipping on orders over $175 (items under 10 lb, U.S. only) · Free bottle of foam filter oil on orders over $250</div>
+      <div class="promo-strip">Free shipping on orders over $200 (items under 10 lb, U.S. only) · Free bottle of foam filter oil on orders over $250</div>
       <div class="searchrow">
         <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <label class="sr" for="q">Search parts</label><input id="q" type="search" placeholder="Search parts: brake pads, air filter, chain…" autocomplete="off"></div>
@@ -1080,7 +1080,7 @@ function updateCart(){
    '<p class="note" style="margin:6px 0 10px">Check the <b>Fits</b> line on each part. You choose the parts for your machine.</p>'+
    '<button class="btn btn-primary btn-block btn-lg" data-go="checkout" style="margin-top:8px">Checkout</button>'):"";
 }
-var PROMO={ship:175,gift:250,giftName:"Uni Foam Filter Oil (free gift)",giftValue:13.95};
+var PROMO={ship:200,gift:250,giftName:"Uni Foam Filter Oil (free gift)",giftValue:13.95};
 function heavyInCart(){return Object.keys(S.cart).some(function(id){return byId[id].heavy;});}
 function freeShip(){return subtotal()>=PROMO.ship;}
 function giftOn(){return subtotal()>=PROMO.gift;}
@@ -1110,7 +1110,7 @@ var SPEEDS={regular:{label:"Regular",days:"usually 3–6 days",fee:20.25},twoday
 function speed(){return S.co.speed==="twoday"?"twoday":"regular";}
 function shipFree(){return speed()==="regular"&&freeShip()&&!heavyInCart();}
 function shipCost(){if(mode()!=="customer")return 0;return shipFree()?0:SPEEDS[speed()].fee;}
-function speedHTML(){var sp=speed();return '<h3 style="margin-top:18px;font-size:18px">Shipping speed</h3><div class="route">'+["regular","twoday"].map(function(k){var o=SPEEDS[k],on=sp===k,pr=(k==="regular"&&freeShip()&&!heavyInCart())?"FREE":money(o.fee);return '<button type="button" class="ropt'+(on?" on":"")+'" data-speed="'+k+'" aria-pressed="'+on+'"><div class="tag">'+pr+(on?" ✓":"")+'</div><h4>'+o.label+'</h4><p>'+o.days+'</p></button>';}).join("")+'</div><p class="note" style="margin-top:6px">Free shipping on orders over $175 applies to Regular shipping when every item is under 10 lb.</p>';}
+function speedHTML(){var sp=speed();return '<h3 style="margin-top:18px;font-size:18px">Shipping speed</h3><div class="route">'+["regular","twoday"].map(function(k){var o=SPEEDS[k],on=sp===k,pr=(k==="regular"&&freeShip()&&!heavyInCart())?"FREE":money(o.fee);return '<button type="button" class="ropt'+(on?" on":"")+'" data-speed="'+k+'" aria-pressed="'+on+'"><div class="tag">'+pr+(on?" ✓":"")+'</div><h4>'+o.label+'</h4><p>'+o.days+'</p></button>';}).join("")+'</div><p class="note" style="margin-top:6px">Free shipping on orders over $200 applies to Regular shipping when every item is under 10 lb.</p>';}
 function dest(){return S.staff?"workshop":(S.co.dest==="pickup"?"pickup":"home");}
 function renderSteps(){document.querySelectorAll("#steps div").forEach(function(d){var s=+d.dataset.s;d.className=s===S.step?"on":(s<S.step?"done":"");});}
 function val(id){var el=document.getElementById(id);return el?el.value.trim():"";}
@@ -1361,14 +1361,14 @@ var POLICY_TAG='';
 var SHOP_ADDR="Avondale Dirt Bike & ATV, 11346 W. Buchanan St, Avondale, AZ 85323";
 var FAQ=[
  {k:["how long","window","days","deadline","time limit"],a:"You have <b>30 days from the date of purchase</b> to return a part. Your refund is issued once the part is back in the shop's hands, within 30 days of purchase."},
- {k:["refund","money back","credit","restocking","fee"],a:"Refunds go back to your original payment method once the returned part is in the shop's hands, within 30 days of purchase. A <b>25% restocking fee</b> applies to all returnable items."},
+ {k:["refund","money back","credit","restocking","fee"],a:"Refunds go back to your original payment method once the returned part is in the shop's hands, within 30 days of purchase. A <b>50% restocking fee</b> applies to all returnable items, and you pay return shipping. The part must come back undamaged."},
  {k:["label","return shipping","who pays","shipping cost","postage"],a:"You pay return shipping to the shop: "+SHOP_ADDR+"."},
  {k:["installed","used","mounted","ridden"],a:"Parts can't be returned once they've been installed."},
  {k:["electrical","stator","coil","battery","cdi","regulator","switch","sensor","computer"],a:"Electrical components can't be returned. That includes switches, sensors, computers and ignition coils."},
- {k:["fit","fitment","wrong part","doesn't fit","doesnt fit","compatible"],a:"If a part doesn't fit and hasn't been installed, start a return and choose \"Doesn't fit my vehicle\". Returns are accepted within 30 days of the purchase date, a 25% restocking fee applies, and you pay return shipping to the shop."},
- {k:["damaged","broken","cracked","bent","missing"],a:"Sorry about that! Start a return and choose \"Arrived damaged\", and add a photo if you can. Returns are accepted within 30 days of the purchase date, a 25% restocking fee applies, and you pay return shipping to the shop."},
+ {k:["fit","fitment","wrong part","doesn't fit","doesnt fit","compatible"],a:"If a part doesn't fit and hasn't been installed, start a return and choose \"Doesn't fit my vehicle\". Returns are accepted within 30 days of the purchase date, a 50% restocking fee applies, and you pay return shipping to the shop. Before you ship, email photos of the undamaged part to Parts@Avondaledirtbikeatv.com, then ship it insured."},
+ {k:["damaged","broken","cracked","bent","missing"],a:"Sorry about that! Start a return and choose \"Arrived damaged\", and add a photo. Dennis reviews damage claims himself and will email you what happens next. Please don't ship anything until you hear from him."},
  {k:["exchange","swap","different size"],a:"The quickest way to exchange is to start a return for the old part and place a new order for the right one. The shop can help you pick the correct part."},
- {k:["warranty","defect","defective","stopped working","failed"],a:"If a part is defective and hasn't been installed, start a return and choose \"Defective\". Parts can't be returned once installed, so if it's already on your machine, call the shop and Dennis will talk it through."},
+ {k:["warranty","defect","defective","stopped working","failed"],a:"Our supplier doesn't accept returns for defective parts, and defects are hard to prove, so defective parts can't be returned. The exception is parts with a lifetime guarantee (for example Quantum fuel pumps), which can be returned and tested. Call the shop and Dennis will talk it through."},
  {k:["track","where","status","shipped","arrive","delivery"],a:"Your parts ship straight from our supplier. Tracking is emailed to you as soon as they ship. Send me your order number and I'll look it up."},
  {k:["phone","call","talk","person","human","someone","contact"],a:"You can reach the shop at "+CONFIG.SHOP_PHONE+", or email parts questions to "+CONFIG.SHOP_EMAIL+". You don't need to call to complete a return, though. I can do it right here."},
  {k:["install","labor","put it on","mechanic"],a:"The shop installs aftermarket parts and accessories. Use \"Schedule a Service\" on the home page to book it."}
@@ -1395,7 +1395,7 @@ function menu(intro){CH.ctx=null;
 function lastOrderQR(){var cs=S.orders.filter(o_cust).slice(-1);return cs.length?[[cs[0].no,function(){handleOrderNo(cs[0].no);}]]:null;}
 function answer(key){for(var i=0;i<FAQ.length;i++){if(FAQ[i].k.indexOf(key)>=0){bot(FAQ[i].a,[["Start a return",startReturn],["Main menu",function(){menu();}]]);return;}}}
 function showPolicy(){
-  bot("Here's how returns work:<ul><li>No returns on <b>electrical components</b> (switches, sensors, computers, ignition coils)</li><li>A <b>25% restocking fee</b> applies to all returnable items</li><li>Return within <b>30 days of the purchase date</b></li><li>You pay return shipping to the shop</li><li>Your refund is issued once the part is in the shop's hands, within 30 days of purchase</li><li><b>No returns once installed</b></li></ul>",
+  bot("Here's how returns work:<ul><li>No returns on <b>electrical components</b> (switches, sensors, computers, ignition coils)</li><li>A <b>50% restocking fee</b> applies to all returnable items</li><li>The part must come back <b>undamaged</b>. Email photos of it to the shop before you ship</li><li>Ship it <b>insured</b>. You pay return shipping and the insurance</li><li>Defective parts can't be returned, except parts with a lifetime guarantee (like Quantum fuel pumps)</li><li>Return within <b>30 days of the purchase date</b></li><li>Your refund is issued once the part is in the shop's hands, within 30 days of purchase</li><li><b>No returns once installed</b></li></ul>",
    [["Start a return",startReturn],["Main menu",function(){menu();}]]);
 }
 function startReturn(){CH={state:"order",ord:null,sel:{},reason:"",cond:"",photo:false};
@@ -1421,6 +1421,7 @@ function handleOrderNo(txt){
 function askReason(){CH.state="reason";
   bot("What's the reason for the return?",[["Doesn't fit my vehicle",function(){setReason("fit");}],["Arrived damaged",function(){setReason("damaged");}],["Defective",function(){setReason("defective");}],["Ordered the wrong part",function(){setReason("wrong");}],["Changed my mind",function(){setReason("changed");}]]);}
 function setReason(r){CH.reason=r;CH.state="cond";
+  if(r==="defective"){CH.state="idle";bot("Our supplier doesn't accept returns for defective parts, and defects are hard to prove, so we can't take defective parts back. The exception is parts with a lifetime guarantee, like Quantum fuel pumps, which can be returned and tested. Call the shop and Dennis will sort it out.",[["Call the shop",function(){answer("phone");}],["Main menu",function(){menu();}]]);return;}
   if(r==="damaged"){bot("Sorry it showed up that way. Can you add a photo of the damage? It speeds things up.",[["Add a photo",function(){pickPhoto();}],["Skip for now",function(){finishEval();}]]);return;}
   bot("Has the part been installed or used?",[["No, unused in original packaging",function(){CH.cond="unused";finishEval();}],["Yes, it's been installed",function(){CH.cond="installed";finishEval();}]]);}
 function pickPhoto(){var used=false;function go(){if(used)return;used=true;finishEval();}
@@ -1436,18 +1437,18 @@ function finishEval(){
     bot("Parts can't be returned once they've been installed. If you think something is wrong with the part, call the shop and Dennis will talk it through.",
       [["Call the shop",function(){answer("phone");}],["Main menu",function(){menu();}]]);return;}
   var freeLabel=false;
-  var review=false;
+  var review=(r==="damaged");
   CH.state="confirm";
   var items=Object.keys(CH.sel).filter(function(k){return CH.sel[k];}).map(function(id){return esc(byId[id].name)+" ×"+o.items[id];}).join("<br>");
   var reasons={fit:"Doesn't fit my vehicle",damaged:"Arrived damaged",defective:"Defective",wrong:"Ordered the wrong part",changed:"Changed my mind"};
-  bot("Here's your return request:\n<b>Order:</b> "+o.no+"\n<b>Parts:</b><br>"+items+"\n<b>Reason:</b> "+reasons[r]+(review?"\n<b>Type:</b> Warranty review":"")+"\n<b>Restocking fee:</b> 25% of the part price\n<b>Return shipping:</b> You pay, to the shop"+"\n<b>Confirmation email:</b> "+esc(o.co.email),
+  bot("Here's your return request:\n<b>Order:</b> "+o.no+"\n<b>Parts:</b><br>"+items+"\n<b>Reason:</b> "+reasons[r]+(review?"\n<b>Type:</b> Warranty review":"")+"\n<b>Restocking fee:</b> "+(review?"Dennis decides after he reviews your photo":"50% of the part price")+"\n<b>Return shipping:</b> "+(review?"Don't ship yet":"You pay, to the shop, shipped insured")+""+"\n<b>Confirmation email:</b> "+esc(o.co.email),
     [["Submit return request",function(){submitReturn(freeLabel,review,reasons[r]);}],["Cancel",function(){menu("No problem, nothing was submitted.");}]]);
 }
 function submitReturn(freeLabel,review,reasonTxt){
   var o=CH.ord,rma="ADB-RMA-"+Math.floor(10000+Math.random()*90000);CH.state="idle";
   var parts=Object.keys(CH.sel).filter(function(k){return CH.sel[k];}).map(function(id){return {name:byId[id].name,sku:byId[id].sku,qty:o.items[id]};});
-  var steps=review?["We send the part details to the manufacturer for warranty review. Expect an email from us with the result.","<b>Don't ship anything yet.</b> If the review needs the part back, we email you a prepaid label.","Keep the part and its packaging until you hear from us."]
-   :["Pack the part in its original packaging and write <b>"+rma+"</b> on a slip inside the box.","Ship it to "+SHOP_ADDR+". You pay return shipping.","Send it within 30 days of the purchase date.","Your refund, minus the 25% restocking fee, is issued once the part is in the shop's hands, within 30 days of purchase."];
+  var steps=review?["Dennis reviews your request and photo himself. Expect an email from us with the result.","<b>Don't ship anything yet.</b> If he needs the part back, he will tell you how to send it.","Keep the part and its packaging until you hear from us."]
+   :["Email photos of the undamaged part and its packaging to Parts@Avondaledirtbikeatv.com, quoting <b>"+rma+"</b>.","Pack the part in its original packaging and write <b>"+rma+"</b> on a slip inside the box.","Ship it insured to "+SHOP_ADDR+". You pay return shipping and the insurance.","Send it within 30 days of the purchase date.","Your refund, minus the 50% restocking fee, is issued once the part arrives undamaged, within 30 days of purchase."];
   var instructionsHTML="<ol>"+steps.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>";
   bot("Your return request is in. Your return number is:<div class=\"rma\">"+rma+"</div>Next steps:"+instructionsHTML+POLICY_TAG,null,function(){
     var payload={to:o.co.email,name:o.co.name,phone:o.co.phone||"",vehicle:o.co.ymm||"",photo:CH.photo,orderNo:o.no,rma:rma,reason:reasonTxt,freeLabel:freeLabel,review:review,items:parts,steps:steps.map(function(x){return x.replace(/<[^>]+>/g,"");})};
