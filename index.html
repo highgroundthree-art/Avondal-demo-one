@@ -845,12 +845,13 @@ P=P.filter(function(p){return REMOVED.indexOf(p[2])<0;});
 var PRODUCTS=P.map(function(p,i){return {id:"p"+i,fits:FITDATA[p[0]]||null,heavy:HEAVY.indexOf(p[0])>=0,vt:VTYPE[p[0]]||"any",sku:p[2],brand:p[3],name:p[1],cat:p[5],price:p[4],fit:p[6],desc:p[7],rank:i,img:"images/parts/jm"+p[0]+".jpg"};});
 /* #66 (Dennis, price sheet 11.23.26): "Customer to submit request for availability" */
 var AVAIL_ONLY=["PL143","PL223","CDI8848","BK1734A"]; /* BK1734A: Dennis, "only 1 in stock" */
+var SPECIAL=["PL143"]; /* Dennis 12/8: no list price; special order, price given at order completion */
 var PRICES={"CBD0402": [20.99, 19.84, null], "CBD0416": [20.99, 19.84, null], "BS151J": [25.99, 24.56, null], "BD120S": [30.95, 29.25, null], "BR896": [66.42, 62.77, null], "AF4149": [40.95, 38.7, null], "AF4142": [38.95, 36.81, null], "AF2357": [18.95, 17.91, null], "UFF100": [13.95, 13.18, null], "KL8090": [21.95, 20.74, null], "PL223": [5.49, 5.19, null], "PL222": [7.79, 7.36, null], "PL115": [14.66, 13.85, null], "ST509": [128.73, 121.65, null], "REG3": [56.54, 53.43, null], "CDI8848": [210.89, 199.29, null], "CCL0304": [27.99, 26.45, null], "CKS0600": [15.99, 15.11, null], "CK9224": [175.59, 165.93, null], "CK9127": [69.95, 66.1, null], "PK305X": [78.78, 74.45, null], "EG3136": [9.88, 9.34, null], "GKP001C": [25.45, 24.05, null], "PC002": [19.52, 18.45, null], "CSP031212": [16.99, 16.06, null], "AX79006": [159.5, 150.73, null], "CCB275": [18.99, 17.95, null], "CBL0501R": [14.99, 14.17, null], "M5403R": [7.5, 7.09, null], "M5401B": [6.95, 6.57, null], "SB500": [58.08, 54.89, null], "BJ601": [32.99, 31.18, null], "BJ303": [48.22, 45.57, null], "SKIT53A": [69.58, 65.75, null], "TR5132SP": [399.95, 399.95, null], "D251012": [165.5, 156.4, null], "BK1734A": [90.13, 85.17, null], "BK151": [27.38, 25.87, null]};/* Dennis's price file 11/22/2026: [retail, regular sell, Black Friday/Christmas] */
 var SALE={start:"2026-11-27",end:"2026-12-25",preview:false};
 function saleOn(){if(SALE.preview)return true;var d=new Date().toISOString().slice(0,10);return d>=SALE.start&&d<=SALE.end;}
-PRODUCTS.forEach(function(p){p.avail=AVAIL_ONLY.indexOf(p.sku)>=0;var x=PRICES[p.sku];p.retail=x?x[0]:p.price;p.regular=x?x[1]:p.price;p.bf=x?x[2]:null;p.fromDennis=!!x;
+PRODUCTS.forEach(function(p){p.special=SPECIAL.indexOf(p.sku)>=0;p.avail=AVAIL_ONLY.indexOf(p.sku)>=0;var x=PRICES[p.sku];p.retail=x?x[0]:p.price;p.regular=x?x[1]:p.price;p.bf=x?x[2]:null;p.fromDennis=!!x;
   Object.defineProperty(p,"price",{get:function(){return (saleOn()&&this.bf)?this.bf:this.regular;},configurable:true});});
-function priceHTML(p,big){var cur=p.price,was=(saleOn()&&p.bf)?p.regular:p.retail;
+function priceHTML(p,big){if(p.special)return 'Special order<small>Price given at order completion</small>';var cur=p.price,was=(saleOn()&&p.bf)?p.regular:p.retail;
   if(saleOn()&&p.bf)return money(cur)+' <s class="was">'+money(p.regular)+'</s><small class="saletag">Black Friday</small>';
   return money(cur)+(p.retail>cur+0.004?'<small>Retail <s>'+money(p.retail)+'</s></small>':'');}
 var byId={};PRODUCTS.forEach(function(p){byId[p.id]=p;});
@@ -866,6 +867,7 @@ var store={get:function(k){try{return JSON.parse(localStorage.getItem(k));}catch
 var saved=store.get("adb_demo_state_v2");
 if(saved){S.cart=saved.cart||{};S.staff=!!saved.staff;S.crf=!!saved.crf;}
 S.orders=(saved&&saved.orders)||[];
+for(var ck in S.cart)if(!byId[ck]||byId[ck].special)delete S.cart[ck];
 function persist(){store.set("adb_demo_state_v2",{cart:S.cart,staff:S.staff,crf:S.crf,orders:S.orders.slice(-10)});}
 
 var $=function(s){return document.querySelector(s);};
@@ -1010,7 +1012,7 @@ function card(p){
   var inC=S.cart[p.id];
   return '<article class="pcard"><button class="pimg'+(p.img?' has-img':'')+'" data-open="'+p.id+'" aria-label="View '+esc(p.name)+'">'+pic(p)+(p.img?'':'<span class="ph">Photo placeholder</span>')+'</button>'+
    '<div class="pbody"><div class="pcat">'+esc(p.brand)+' · '+esc(p.sku)+'</div><button class="pname" data-open="'+p.id+'">'+esc(p.name)+'</button>'+fitBadge(p)+
-   '<div class="prow"><div class="price">'+priceHTML(p)+'</div><button class="add'+(inC?" added":"")+(p.avail?" avail":"")+'" data-add="'+p.id+'">'+(p.avail?"Check availability":(inC?"✓ In cart":"Add"))+'</button></div></div></article>';
+   '<div class="prow"><div class="price">'+priceHTML(p)+'</div><button class="add'+(inC?" added":"")+(p.avail?" avail":"")+'" data-add="'+p.id+'">'+(p.special?"Request order":p.avail?"Check availability":(inC?"✓ In cart":"Add"))+'</button></div></div></article>';
 }
 var qT;$("#q").addEventListener("input",function(e){clearTimeout(qT);var v=e.target.value;qT=setTimeout(function(){S.q=v;renderShop();},120);});
 $("#veh").addEventListener("change",function(e){S.veh=e.target.value;renderShop();});
@@ -1053,7 +1055,7 @@ function openProduct(id){
    '<div class="pcat">'+esc(catName(p.cat))+'</div><h2>'+esc(p.name)+'</h2>'+fitBadge(p,true)+
    '<p>'+esc(p.desc)+'</p><div class="kv"><div><b>Brand:</b> '+esc(p.brand)+'</div><div><b>Part #:</b> '+esc(p.sku)+'</div><div><b>Listed for:</b> '+esc(listed)+'</div><div><b>Availability:</b> confirmed when the order is placed.</div><div><b>Fitment:</b> supplier listing. The shop confirms it fits your machine before ordering.</div></div>'+
    '<div class="price" style="font-size:26px;margin:10px 0">'+priceHTML(p,true)+'</div>'+
-   '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="qty"><button id="mq-" aria-label="Less">−</button><span id="mq">1</span><button id="mq+" aria-label="More">+</button></div><button class="btn btn-primary" id="mAdd">'+(p.avail?"Check availability":"Add to cart")+'</button></div>'+(p.avail?'<p class="note" style="margin-top:8px">Stock on this part is limited. Send a request and the shop will email you with availability before you order.</p>':'')+'</div></div>';
+   '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="qty"><button id="mq-" aria-label="Less">−</button><span id="mq">1</span><button id="mq+" aria-label="More">+</button></div><button class="btn btn-primary" id="mAdd">'+(p.special?"Request special order":p.avail?"Check availability":"Add to cart")+'</button></div>'+(p.special?'<p class="note" style="margin-top:8px">Special order. Send a request and the shop will give you the price when the order is completed.</p>':p.avail?'<p class="note" style="margin-top:8px">Stock on this part is limited. Send a request and the shop will email you with availability before you order.</p>':'')+'</div></div>';
   var q=1;
   document.getElementById("mq-").onclick=function(){q=Math.max(1,q-1);$("#mq").textContent=q;};
   document.getElementById("mq+").onclick=function(){q=Math.min(20,q+1);$("#mq").textContent=q;};
@@ -1332,7 +1334,7 @@ var RQ={
  sprocket:{title:"Request a custom sprocket",intro:"Custom sprockets for most applications, including antique motorcycles. Lead time is 1–3 weeks (older or rare bikes can take longer). Priced by application. Never discounted, and no returns on custom sprockets.",
   fields:[["rqFirst","First name",1],["rqLast","Last name",1],["rqEmail","Email (so the shop can send your price)",1,"email"],["rqPhone","Phone (optional)",0,"tel"],["rqYear","Year",1],["rqMake","Make",1],["rqModel","Model",1],["rqFront","Front sprocket tooth count",1],["rqRear","Rear sprocket tooth count",1],["rqChain","Chain size (e.g. 520, 530)",1],["rqLinks","Number of links in the chain (if known)",0]]}
 };
-function askAvail(p){closeAll();openForm("else");var el=document.getElementById("rqPart");if(el)el.value="Availability check: "+p.name+" ("+p.sku+")";}
+function askAvail(p){closeAll();openForm("else");var el=document.getElementById("rqPart");if(el)el.value=(p.special?"Special order: ":"Availability check: ")+p.name+" ("+p.sku+")";}
 function openForm(kind){var F=RQ[kind];
   $("#pBox").innerHTML='<button class="x" data-close aria-label="Close">&times;</button><div class="rq"><h2>'+F.title+'</h2><p style="color:var(--muted)">'+F.intro+'</p><div class="fgrid">'+
    F.fields.map(function(x){return '<label class="f'+(x[4]?' full':'')+'">'+x[1]+(x[2]?' <span class="req">*</span>':'')+'<input id="'+x[0]+'" type="'+(x[3]||"text")+'" autocomplete="off"></label>';}).join("")+
@@ -1567,7 +1569,7 @@ function showFind(text){
   var note=(r.veh&&!r.known)?"<br><small style=\"color:#8a5a10\">Nothing in the online catalog is listed for "+esc(makeLabel(r.veh))+" yet, so these are universal items. Check the specs.</small>":"";
   bot("Here's what I found"+vtxt+":"+note,null,function(){
     var box=document.createElement("div");box.className="pfind";
-    box.innerHTML=r.list.map(function(p){return '<div class="row"><div class="th">'+pic(p)+'</div><div><div class="nm">'+esc(p.name)+'</div><div class="mt">'+esc(p.brand)+' · '+money(p.price)+' · '+(p.fit==="u"?"Universal":"Fitment check")+'</div></div><button class="ca" data-chatadd="'+p.id+'">Add</button></div>';}).join("");
+    box.innerHTML=r.list.map(function(p){return '<div class="row"><div class="th">'+pic(p)+'</div><div><div class="nm">'+esc(p.name)+'</div><div class="mt">'+esc(p.brand)+' · '+(p.special?"Special order":money(p.price))+' · '+(p.fit==="u"?"Universal":"Fitment check")+'</div></div><button class="ca" data-chatadd="'+p.id+'">Add</button></div>';}).join("");
     $("#chatLog").appendChild(box);
     var q=[];if(r.total>4)q.push(["See all "+r.total+" in the shop",function(){S.q=r.toks.slice(0,2).join(" ");S.cat="all";S.veh=(r.veh&&r.known)?r.veh:"any";$("#q").value=S.q;closeChat();location.hash="#shop";if(location.hash==="#shop")renderShop();}]);
     q.push(["Not what I need",function(){notWhat(text,r,vlabel);}]);
@@ -1576,6 +1578,7 @@ function showFind(text){
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-chatadd]");if(!b)return;
   var id=b.dataset.chatadd;if(b.classList.contains("added"))return;
+  if(byId[id].special){bot("<b>"+esc(byId[id].name)+"</b> is a special order. The shop gives you the price when the order is completed.");startRequest("Special order: "+byId[id].name+" ("+byId[id].sku+")");return;}
   if(byId[id].avail){bot("<b>"+esc(byId[id].name)+"</b> is limited stock, so the shop checks availability first.");startRequest("Availability check: "+byId[id].name+" ("+byId[id].sku+")");return;}
   addToCart(id,1);b.classList.add("added");b.textContent="✓ Added";
   bot("Added <b>"+esc(byId[id].name)+"</b> to your cart ("+cartCount()+" item"+(cartCount()===1?"":"s")+").",[["Check out now",function(){closeChat();location.hash="#checkout";}],["Keep looking",function(){CH.state="find";bot("What else do you need?");}]]);});
