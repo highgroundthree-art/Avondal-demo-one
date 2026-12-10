@@ -785,7 +785,7 @@ var HOURLY=[
 ];
 var CATS=[
  ["engine","Engine & Top End"],["exhaust","Exhaust & Related Parts"],["fuel","Fuel System"],["brakes","Brakes"],["suspension","Suspension & Steering"],["electrical","Electrical"],
- ["drivetrain","Drivetrain & Chain"],["filters","Filters, Oil & Fluids"],["controls","Controls & Cables"],["wheels","Tires & Wheels"],["accessories","Accessories & Protection"]
+ ["drivetrain","Drivetrain & Chain"],["filters","Filters, Oil & Fluids"],["controls","Controls & Cables"],["wheels","Tires & Wheels"],["accessories","Accessories"]
 ];
 var VEH=[
  {id:"any",label:"All makes"},
@@ -954,14 +954,15 @@ var RIDE={year:"",make:"",model:"",sys:"",sub:"",active:false};
 var SUBRULES={ /* sub-menu names from Dennis's price sheet, tab "11.23.26" (12/2) */
  brakes:[[/pad|shoe|heavy duty brake/i,"Brake Pads & Shoes"],[/rotor|drum/i,"Brake Rotors & Drums"],[/master|caliper/i,"Master Cylinders & Calipers"],[/./,"Brake Rebuild Parts"]],
  controls:[[/cable/i,"Cables"],[/lever/i,"Levers"],[/grip/i,"Hand Grips"]],
- drivetrain:[[/sprocket/i,"Sprockets"],[/axle/i,"Axles"],[/chain/i,"Chains"]],
+ drivetrain:[[/sprocket|chain/i,"Chains & Sprockets"],[/clutch|belt/i,"Drive Clutches & Drive Belts"],[/axle/i,"Axle Assemblies"]], /* Dennis price sheet, added 12.9.26 (#91) */
  electrical:[[/spark plug/i,"Spark Plugs"],[/cdi|controller/i,"CDI Boxes & Ignition Controllers"],[/points|condens/i,"Points & Condensers"],[/coil/i,"Ignition Coils"],[/charger/i,"Battery Chargers"],[/battery/i,"Batteries"],[/regulator|rectifier|stator/i,"Charging System, Stators & Voltage Regulators"],[/starter/i,"Starters"],[/switch/i,"Universal & Ignition Switches"]],
  engine:[[/complete engine/i,"Complete Engines"],[/gasket|seal/i,"Engine Gasket & Seal Kits"],[/head|cam|valve/i,"Cylinder Heads, Camshafts & Valvetrain"],[/piston|cylinder/i,"Cylinder Assemblies & Piston Kits"],[/crank/i,"Crankshaft & Related Parts"]],
  exhaust:[[/gasket|seal/i,"Exhaust Seals & Gaskets"],[/./,"Exhaust Components"]],
- filters:[[/air filter/i,"Air Filters"],[/oil|lube/i,"Oils & Lubricants"]],
+ filters:[[/air filter/i,"Air Filters"],[/oil filter/i,"Oil Filters"],[/./,"Fluids"]], /* #91: Fluids = engine oil, gear lube, coolant, brake fluid, brake and carb cleaner */
  fuel:[[/carb|petcock|valve/i,"Carburetors & Fuel Tank Valves (Petcock)"]],
  suspension:[[/tie rod|steering stem/i,"Steering"],[/./,"Suspension"]],
- wheels:[[/tire/i,"Tires"],[/bearing/i,"Wheel Bearings"]]
+ wheels:[[/lug|wheel adapter|valve stem/i,"Lug Nuts, Lug Bolts, Wheel Adapters & Valve Stems"],[/tire/i,"Tires"],[/bearing/i,"Wheel Bearings"]],
+ accessories:[[/plow/i,"Plows"],[/winch/i,"Winches & Winch Components"],[/mirror/i,"Mirrors"],[/seat cover/i,"Seat Covers"],[/light|lamp|led\b/i,"Lighting"]] /* #91, added 12.9.26 */
 };
 function subOf(p){var r=SUBRULES[p.cat]||[];for(var i=0;i<r.length;i++)if(r[i][0].test(p.name))return r[i][1];return "Other";}
 function rideRows(){var out=[];PRODUCTS.forEach(function(p){(p.fits||[]).forEach(function(f){out.push({p:p,make:f[0],type:f[1],model:f[2],y1:f[3],y2:f[4]});});});return out;}
