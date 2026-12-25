@@ -624,7 +624,7 @@ footer.site .wrap{display:block}
         </div>
         <div class="ride-btns"><button class="btn btn-shop" id="rFind" type="button">Find it</button><button class="btn btn-light" id="rReset" type="button">Start over</button></div>
       </div>
-      <div class="promo-strip">Free shipping on orders over $200 (items under 10 lb, U.S. only) · Free bottle of foam filter oil on orders over $250</div>
+      <div class="promo-strip">Free shipping on select items, orders over $200 (items under 10 lb, U.S. only) · Free bottle of foam filter oil on orders over $250</div>
       <div class="searchrow">
         <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <label class="sr" for="q">Search parts</label><input id="q" type="search" placeholder="Search parts: brake pads, air filter, chain…" autocomplete="off"></div>
@@ -817,12 +817,12 @@ var P=[
  [54,"Kill Switch, 2-wire","CKS0600","MoGo",15.99,"electrical","u","Handlebar engine kill switch, 2-wire."],
  [39,"Honda Carburetor (replaces 16100-HN7-013)","CK9224","Quad Logic",175.59,"fuel",["honda"],"Complete carburetor, replaces Honda 16100-HN7-013."],
  [40,"Kawasaki Carburetor (replaces 15003-1080)","CK9127","Quad Logic",69.95,"fuel",["kawasaki"],"Complete carburetor, replaces Kawasaki 15003-1080 / 15001-1382."],
- [59,"JE Pistons Piston Kit 98.00mm","PK305X","Pro X",78.75,"engine",["honda"],"Fits: Honda TRX450R 2006–09. 98.00mm bore, dome piston."],
+ [59,"JE Pistons Piston Kit 98.00mm","PK305X","JE Pistons",78.75,"engine",["honda"],"Fits: Honda TRX450R 2006–09. 98.00mm bore, dome piston."],
  [61,"Vertex Exhaust Gasket Kit 823136","EG3136","Vertex",9.88,"exhaust",["honda"],"Fits: Honda SXS1000 Pioneer 2016–20."],
- [62,"Cometic Gasket Kit, Polaris","GKP001C","Cometic Gasket",25.45,"engine",["polaris"],"Polaris gasket kit. See supplier listing for model."],
+ [62,"Vesrah Gasket Kit P001C, Polaris","GKP001C","Vesrah",25.45,"engine",["polaris"],"Polaris gasket kit. See supplier listing for model."],
  [55,"Petcock (PC002), Honda","PC002","Cycle Pro",19.52,"fuel",["honda"],"Honda fuel petcock. Confirm model."],
  [20,"Sprocket, 420 Chain, 12T","CSP031212","MoGo",16.99,"drivetrain",["chinese"],"Front sprocket for 420 chain, 12 tooth."],
- [34,"CFMOTO CV Axle Assembly","AX79006","Wide Open Axles",159.50,"drivetrain",["cfmoto"],"Wide Open CV axle for CFMOTO ATV/UTV. Confirm position and model."],
+ [34,"CFMOTO CV Axle Assembly CFM 7006","AX79006","CF Moto",159.50,"drivetrain",["cfmoto"],"CF Moto CV axle (CFM 7006) for CFMOTO ATV/UTV. Confirm position and model."],
  [21,"Clutch Cable (universal, by length)","CB2405A","All Balls Racing",11.83,"controls","u","Universal clutch cable. Choose it by cable length: measure your old cable before ordering."],
  [23,"Throttle Cable (CB1095A)","CB1095A","All Balls Racing",35.92,"controls",[],"Throttle cable. See supplier listing for fitment."],
  [24,"Throttle Cable, T1 Style 27in","CCB275","MoGo",18.99,"controls",["chinese"],"T1-style throttle cable, 27 inches."],
@@ -834,8 +834,8 @@ var P=[
  [28,"Lower Ball Joint, Honda TRX250 42-1014","BJ303","All Balls Racing",48.22,"suspension",["honda"],"Fits: Honda TRX250X / EX Sportrax 2001–21."],
  [42,"Swing Arm Bearing Kit (SKIT53A)","SKIT53A","All Balls Racing",69.58,"suspension",["honda"],"Fits: Honda TRX400EX 1999–2008, TRX400X 2009–14."],
  [30,"Specialized ATV Tie Rod Upgrade Kit, Can-Am G2","TR5132SP","Specialized ATV",399.95,"suspension",["canam"],"Heavy-duty tie rod upgrade, made in the USA. Can-Am G2."],
- [10,"Duro Buffalo ATV Tire 25x10-12, 4-ply","D251012","Duro Tire",165.50,"wheels",[],"Size 25x10-12, 4-ply. Match your tire size."],
- [31,"Wheel Bearing Kit, All Balls 25-1734","BK1734A","All Balls Racing",90.13,"wheels",[],"All Balls Racing wheel bearing kit 25-1734. See supplier listing for fitment."],
+ [10,"Buffalo ATV Tire 25x10-12, 4-ply","D251012","Buffalo Tire",165.50,"wheels",[],"Size 25x10-12, 4-ply. Match your tire size."],
+ [31,"Wheel Bearing Kit, All Balls 25-1734","BK734A","All Balls Racing",90.13,"wheels",[],"All Balls Racing wheel bearing kit 25-1734. See supplier listing for fitment."],
  [32,"Rear Wheel Bearing Kit, Yamaha 25-1567","BK151","Wide Open Products",27.38,"wheels",["yamaha"],"Yamaha rear wheel bearing kit (cross-ref 25-1567). Confirm model."],
  /* run 2 (Dennis price sheet, 12/4-12/5) */
  [1000, "NGK Spark Plug DPR8EA-9", "PL061", "NGK", 6.79, "electrical", [], "NGK DPR8EA-9. Match the plug number your manual calls for."],
@@ -900,7 +900,10 @@ var P=[
  [1060, "Throttle Cable, All Balls 45-1096", "CB1096A", "All Balls Racing", 23.7, "controls", [], "All Balls Racing throttle cable 45-1096. Confirm it fits your model before ordering."],
  [1061, "Motobatt AGM Battery MBYZ16HD", "MBYZ16HD", "Motobatt", 143.63, "electrical", [], "Sealed, maintenance-free AGM battery. Confirm size and terminal layout."],
  /* #66 (Dennis email 12/21): J&M SKU CB2060A is All Balls 45-2004 */
- [1062, "Clutch Cable, All Balls 45-2004", "CB2060A", "All Balls Racing", 11.83, "controls", [], "All Balls Racing clutch cable 45-2004. Confirm it fits your model before ordering."]
+ [1062, "Clutch Cable, All Balls 45-2004", "CB2060A", "All Balls Racing", 11.83, "controls", [], "All Balls Racing clutch cable 45-2004. Confirm it fits your model before ordering."],
+ /* #72 (Dennis's corrected sheet, Dec 21): sell at J&M retail */
+ [1063, "HiFloFiltro Oil Filter HF152", "HFO152", "HiFloFiltro", 8.75, "filters", [], "HiFloFiltro oil filter HF152. Confirm it fits your model before ordering."],
+ [1064, "HiFloFiltro Oil Filter HF128", "HFO128", "HiFloFiltro", 9.73, "filters", [], "HiFloFiltro oil filter HF128. Confirm it fits your model before ordering."]
 ];
 var VTYPE={"4": "any", "6": "any", "12": "atv", "13": "any", "63": "atv", "14": "moto", "64": "atv", "15": "moto", "16": "any", "9": "any", "18": "any", "66": "any", "67": "any", "19": "any", "25": "any", "0": "atv", "38": "moto", "52": "any", "49": "any", "54": "any", "39": "any", "40": "any", "59": "atv", "61": "atv", "62": "atv", "55": "any", "20": "any", "34": "atv", "21": "atv", "23": "any", "24": "any", "47": "any", "43": "any", "44": "any", "3": "moto", "27": "atv4", "28": "atv4", "42": "atv", "30": "atv4", "10": "atv", "31": "any", "32": "any"};
 var FITDATA={"12": [["arcticcat", "ATV", "90 Y-12 Youth", 2002, 2005], ["canam", "ATV", "DS 70 Mini", 2008, 2015], ["polaris", "ATV", "Outlaw 50 (rear)", 2016, 2018], ["polaris", "ATV", "90 2x4", 2001, 2015]], "63": [["canam", "UTV", "Commander 1000 DPS", 2011, 2017], ["canam", "UTV", "Commander 1000 LTD", 2012, 2017]], "14": [["honda", "Dirt bike", "CRF450", 2019, 2019]], "64": [["honda", "ATV", "TRX420 Rancher", 2007, 2013]], "15": [["kawasaki", "Dirt bike", "KLR250", 1985, 1985]], "0": [["polaris", "ATV", "Sportsman 400", null, null]], "38": [["kawasaki", "Dirt bike", "KLX650", 1993, 1996]], "49": [["chinese", "Scooter / pit bike", "GY6 150cc", null, null]], "59": [["honda", "ATV", "TRX450R", 2006, 2009]], "61": [["honda", "UTV", "Pioneer 1000 (SXS1000)", 2016, 2020]], "21": [["honda", "ATV", "TRX450R", 2004, 2008]], "27": [["kawasaki", "ATV", "KFX", 2003, 2003]], "28": [["honda", "ATV", "TRX250X / TRX250EX Sportrax", 2001, 2021]], "42": [["honda", "ATV", "TRX400EX", 1999, 2008], ["honda", "ATV", "TRX400X", 2009, 2014]], "30": [["canam", "ATV", "Outlander / Renegade (G2)", null, null]]};
@@ -908,17 +911,35 @@ var HEAVY=[10, 34, 25, 30, 1061];
 var REMOVED=["CB2405A","CB1095A"]; /* Dennis 12/4: CB2405A removed for now (fitment unverified); CB1095A discontinued */
 P=P.filter(function(p){return REMOVED.indexOf(p[2])<0;});
 var PRODUCTS=P.map(function(p,i){return {id:"p"+i,fits:FITDATA[p[0]]||null,heavy:HEAVY.indexOf(p[0])>=0,vt:VTYPE[p[0]]||"any",sku:p[2],brand:p[3],name:p[1],cat:p[5],price:p[4],fit:p[6],desc:p[7],rank:i,img:(window.__PARTIMG&&__PARTIMG["jm"+p[0]])||"images/parts/jm"+p[0]+".jpg"};});
-var NOPHOTO=["PL061", "PL121", "PL202", "PL189", "PL018", "PL192", "PL193", "PL054", "PL063", "PL201", "PL123", "PL065", "PL071", "PL104", "PL072", "PL106", "PL186", "PL110", "PL5958", "PL026", "PL041", "PL205", "PL073", "PL6799", "AF1012A", "AF4134W", "AF4119W", "AF1012W", "AF8517W", "AF4134", "AF4119", "AF4142W", "AF1011A", "AF1003A", "AF8520", "AF8503W", "HFO198", "HFO113", "HFO114", "HFO303", "HFO204", "OF007", "HFO111", "HFO199", "HFO117", "OF005", "HFO116", "HFO129", "HFO138", "HFO621", "OF004", "OF017", "OF606", "OF204", "HFO142", "OF051", "HFO132", "HFO112", "CB1096A", "MBYZ16HD", "CB2060A"];
+var NOPHOTO=["PL061", "PL121", "PL202", "PL189", "PL018", "PL192", "PL193", "PL054", "PL063", "PL201", "PL123", "PL065", "PL071", "PL104", "PL072", "PL106", "PL186", "PL110", "PL5958", "PL026", "PL041", "PL205", "PL073", "PL6799", "AF1012A", "AF4134W", "AF4119W", "AF1012W", "AF8517W", "AF4134", "AF4119", "AF4142W", "AF1011A", "AF1003A", "AF8520", "AF8503W", "HFO198", "HFO113", "HFO114", "HFO303", "HFO204", "OF007", "HFO111", "HFO199", "HFO117", "OF005", "HFO116", "HFO129", "HFO138", "HFO621", "OF004", "OF017", "OF606", "OF204", "HFO142", "OF051", "HFO132", "HFO112", "CB1096A", "MBYZ16HD", "CB2060A", "HFO152", "HFO128"];
 PRODUCTS.forEach(function(p){if(NOPHOTO.indexOf(p.sku)>=0)p.img=null;});
 /* #66 (Dennis, price sheet 11.23.26): "Customer to submit request for availability" */
-var AVAIL_ONLY=["PL121","PL054","AF4134","OF051","OF004","OF017","OF204","PL143","PL223","CDI8848","BK1734A","BR896","MBYZ16HA"]; /* BK1734A: Dennis, "only 1 in stock"; OF004, OF017, OF204: "Message for availability" on his run 3 rows; BR896 (J&M stock 2) and MBYZ16HA (low stock): Dennis email 12/21 */
+var AVAIL_ONLY=["PL121","PL054","AF4134","OF051","OF004","OF017","OF204","PL143","PL223","CDI8848","BK734A","BR896","MBYZ16HA"]; /* BK734A (SKU per Dennis's sheet and J&M, Dec 24; was BK1734A): Dennis, "only 1 in stock"; OF004, OF017, OF204: "Message for availability" on his run 3 rows; BR896 (J&M stock 2) and MBYZ16HA (low stock): Dennis email 12/21 */
 var SPECIAL=["PL143"]; /* Dennis 12/8: no list price; special order, price given at order completion */
-var PRICES={"CB1096A": [23.7, 22.4, null], "MBYZ16HD": [143.63, 135.73, null], "PL061": [6.79, 6.42, null], "PL121": [6.59, 6.23, null], "PL202": [9.99, 9.44, null], "PL189": [5.49, 5.19, null], "PL018": [10.38, 9.81, null], "PL192": [5.49, 5.19, null], "PL193": [5.49, 5.19, null], "PL054": [5.49, 5.19, null], "PL063": [5.29, 5.0, null], "PL201": [13.69, 12.94, null], "PL123": [7.69, 7.27, null], "PL065": [5.49, 5.19, null], "PL071": [5.49, 5.19, null], "PL104": [5.49, 5.19, null], "PL072": [5.09, 4.81, null], "PL106": [10.0, 9.45, null], "PL186": [7.6, 7.18, null], "PL110": [5.49, 5.19, null], "PL5958": [10.87, 10.27, null], "PL026": [5.49, 5.19, null], "PL041": [5.49, 5.19, null], "PL205": [18.93, 17.89, null], "PL073": [26.67, 25.2, null], "PL6799": [10.87, 10.27, null], "AF1012A": [35.3, 33.36, null], "AF4134W": [30.95, 29.25, null], "AF4119W": [22.99, 21.73, null], "AF1012W": [25.57, 24.16, null], "AF8517W": [28.84, 27.25, null], "AF4134": [40.95, 38.7, null], "AF4119": [36.95, 34.92, null], "AF4142W": [28.95, 27.36, null], "AF1011A": [35.3, 33.36, null], "AF1003A": [38.2, 36.1, null], "AF8520": [49.95, 47.2, null], "AF8503W": [24.38, 23.04, null], "HFO198": [9.2, 8.69, null], "HFO113": [9.2, 8.69, null], "HFO114": [5.2, 4.91, null], "HFO303": [9.89, 9.35, null], "HFO204": [6.37, 6.02, null], "OF007": [4.39, 4.15, null], "HFO111": [9.73, 9.19, null], "HFO199": [9.89, 9.35, null], "HFO117": [6.37, 6.02, null], "OF005": [4.39, 4.15, null], "HFO116": [4.59, 4.34, null], "HFO129": [9.92, 9.37, null], "HFO138": [9.17, 8.67, null], "HFO621": [10.06, 9.51, null], "OF004": [7.74, 7.31, null], "OF017": [5.45, 5.15, null], "OF606": [7.8, 7.37, null], "OF204": [7.8, 7.37, null], "HFO142": [8.75, 8.27, null], "OF051": [6.81, 6.44, null], "HFO132": [4.2, 3.97, null], "HFO112": [4.14, 3.91, null], "CBD0402": [20.99, 19.84, null], "CBD0416": [20.99, 19.84, null], "BS151J": [25.99, 24.56, null], "BD120S": [30.95, 29.25, null], "BR896": [66.42, 62.77, null], "AF4149": [40.95, 38.7, null], "AF4142": [38.95, 36.81, null], "AF2357": [18.95, 17.91, null], "UFF100": [13.95, 13.18, null], "KL8090": [21.95, 20.74, null], "PL223": [5.49, 5.19, null], "PL222": [7.79, 7.36, null], "PL115": [14.66, 13.85, null], "ST509": [128.73, 121.65, null], "REG3": [56.54, 53.43, null], "CDI8848": [210.89, 199.29, null], "CCL0304": [27.99, 26.45, null], "CKS0600": [15.99, 15.11, null], "CK9224": [175.59, 165.93, null], "CK9127": [69.95, 66.1, null], "PK305X": [78.78, 74.45, null], "EG3136": [9.88, 9.34, null], "GKP001C": [25.45, 24.05, null], "PC002": [19.52, 18.45, null], "CSP031212": [16.99, 16.06, null], "AX79006": [159.5, 150.73, null], "CCB275": [18.99, 17.95, null], "CBL0501R": [14.99, 14.17, null], "M5403R": [7.5, 7.09, null], "M5401B": [6.95, 6.57, null], "SB500": [58.08, 54.89, null], "BJ601": [32.99, 31.18, null], "BJ303": [48.22, 45.57, null], "SKIT53A": [69.58, 65.75, null], "TR5132SP": [399.95, 399.95, null], "D251012": [165.5, 156.4, null], "BK1734A": [90.13, 85.17, null], "CB2060A": [11.83, 11.18, null], "BK151": [27.38, 25.87, null]};/* Dennis's price file 11/22/2026: [retail, regular sell, Black Friday/Christmas] */
+var PRICES={"CB1096A": [23.7, 22.4, null], "MBYZ16HD": [143.63, 135.73, null], "PL061": [6.79, 6.42, null], "PL121": [6.59, 6.59, null], "PL202": [9.99, 9.44, null], "PL189": [5.49, 5.49, null], "PL018": [10.38, 10.38, null], "PL192": [5.49, 5.49, null], "PL193": [5.49, 5.19, null], "PL054": [5.49, 5.19, null], "PL063": [5.29, 5.29, null], "PL201": [13.69, 12.94, null], "PL123": [7.69, 7.27, null], "PL065": [5.49, 5.49, null], "PL071": [5.49, 5.19, null], "PL104": [5.49, 5.19, null], "PL072": [5.09, 4.81, null], "PL106": [10.0, 9.45, null], "PL186": [7.6, 7.6, null], "PL110": [5.49, 5.49, null], "PL5958": [10.87, 10.87, null], "PL026": [5.49, 5.49, null], "PL041": [5.49, 5.49, null], "PL205": [18.93, 18.93, null], "PL073": [26.67, 26.67, null], "PL6799": [10.87, 10.87, null], "AF1012A": [35.3, 33.36, null], "AF4134W": [30.95, 29.25, null], "AF4119W": [22.99, 21.73, null], "AF1012W": [25.57, 24.16, null], "AF8517W": [28.84, 27.25, null], "AF4134": [40.95, 38.7, null], "AF4119": [36.95, 34.92, null], "AF4142W": [28.95, 27.36, null], "AF1011A": [35.3, 33.36, null], "AF1003A": [38.2, 36.1, null], "AF8520": [49.95, 47.2, null], "AF8503W": [24.38, 23.04, null], "HFO198": [9.2, 8.69, null], "HFO113": [9.2, 8.69, null], "HFO114": [5.2, 4.91, null], "HFO303": [9.89, 9.35, null], "HFO204": [6.37, 6.02, null], "OF007": [4.39, 4.15, null], "HFO111": [9.73, 9.19, null], "HFO199": [9.89, 9.35, null], "HFO117": [6.37, 6.02, null], "OF005": [4.39, 4.15, null], "HFO116": [4.59, 4.34, null], "HFO129": [9.92, 9.37, null], "HFO138": [9.17, 8.67, null], "HFO621": [10.06, 9.51, null], "OF004": [7.74, 7.31, null], "OF017": [5.45, 5.15, null], "OF606": [7.8, 7.37, null], "OF204": [7.8, 7.37, null], "HFO142": [8.75, 8.27, null], "OF051": [6.81, 6.44, null], "HFO132": [4.2, 3.97, null], "HFO112": [4.14, 3.91, null], "CBD0402": [20.99, 19.84, null], "CBD0416": [20.99, 19.84, null], "BS151J": [25.99, 24.56, null], "BD120S": [30.95, 29.25, null], "BR896": [66.42, 62.77, null], "AF4149": [40.95, 38.7, null], "AF4142": [38.95, 36.81, null], "AF2357": [18.95, 17.91, null], "UFF100": [13.95, 13.18, null], "KL8090": [21.95, 20.74, null], "PL223": [5.49, 5.19, null], "PL222": [7.79, 7.36, null], "PL115": [14.66, 13.85, null], "ST509": [128.73, 121.65, null], "REG3": [56.54, 53.43, null], "CDI8848": [210.89, 199.29, null], "CCL0304": [27.99, 26.45, null], "CKS0600": [15.99, 15.11, null], "CK9224": [175.59, 165.93, null], "CK9127": [69.95, 66.1, null], "PK305X": [78.78, 74.45, null], "EG3136": [9.88, 9.34, null], "GKP001C": [25.45, 24.05, null], "PC002": [19.52, 18.45, null], "CSP031212": [16.99, 16.06, null], "AX79006": [159.5, 150.73, null], "CCB275": [18.99, 17.95, null], "CBL0501R": [14.99, 14.17, null], "M5403R": [7.5, 7.09, null], "M5401B": [6.95, 6.57, null], "SB500": [58.08, 54.89, null], "BJ601": [32.99, 31.18, null], "BJ303": [48.22, 45.57, null], "SKIT53A": [69.58, 65.75, null], "TR5132SP": [399.95, 399.95, null], "D251012": [165.5, 156.4, null], "BK734A": [90.13, 85.17, null], "CB2060A": [11.83, 11.18, null], "HFO152": [8.75, 8.75, null], "HFO128": [9.73, 9.73, null], "BK151": [27.38, 25.87, null]};/* Dennis's price file 11/22/2026: [retail, regular sell, Black Friday/Christmas] */
 var SALE={start:"2026-11-27",end:"2026-12-25",preview:false};
+/* #98 (Dennis email 12/21; dates set by Charlie 12/24): item sale prices by date (shop time) */
+var ITEM_SALES=[{name:"Christmas Sale",start:"2026-12-01",end:"2026-12-25",prices:{"BR896":58.45}},
+                {name:"New Year's Sale",start:"2026-12-26",end:"2027-01-01",prices:{"BR896":51.81}}];
+function today(){var d=new Date(Date.now()-7*3600*1000);return d.toISOString().slice(0,10);} /* Arizona, UTC-7 */
+function itemSale(sku){var t=today();for(var i=0;i<ITEM_SALES.length;i++){var x=ITEM_SALES[i];if(t>=x.start&&t<=x.end&&x.prices[sku])return {name:x.name,price:x.prices[sku]};}return null;}
+/* #73/#102 (Dennis run #2 sales notes; "full retail" = J&M retail, Dec 21): box and volume prices per plug, by quantity in one order */
+var TIERS={"PL061":[[12,6.10],[4,6.25]],"PL202":[[12,8.79],[4,9.19]],"PL123":[[8,7.07]],"PL104":[[8,5.05]],"PL072":[[8,4.68]],"PL106":[[8,9.20]],"PL201":[[10,12.59]]};
+var BOX={"PL061":10,"PL202":4,"PL123":4,"PL104":4,"PL072":4,"PL106":4,"PL201":10,"PL205":10,"PL073":4,"PL6799":4,"PL189":4,"PL018":4,"PL192":4,"PL063":4,"PL193":4,"PL065":10,"PL110":10,"PL5958":10,"PL071":4};
+var MAXQ={"PL189":8,"PL018":8,"PL192":8,"PL063":8,"PL193":4}; /* per-customer limits: 2 boxes of 4; PL193 1 box */
+/* #99 (Dennis email 12/21, 30% set by Charlie 12/24): a part counts toward free shipping only when its margin on the price paid is 30% or more */
+var COST={"D251012":99.61,"BK734A":54.08,"BK151":17.42,"CB2060A":7.1,"PLEASE":12.95,"CBL0501R":10.5,"M5403R":4.25,"M5401B":4.17,"AF4149":18.83,"AF4142":22.21,"AF2357":11.95,"UFF100":9.3,"KL8090":16.25,"CSP031212":11.5,"AX79006":95.25,"PL223":3.75,"PL222":4.6,"PL115":9.4,"CDI8848":141.65,"CCL0304":19.19,"ADD":90.8,"REG3":37.98,"POLARIS":87.14,"CKS0600":10.99,"SB500":34.85,"BJ601":19.79,"BJ303":28.93,"SKIT53A":41.75,"TR5132SP":340.0,"CBD0402":15.25,"CBD0416":15.25,"BS151J":18.99,"BD120S":19.95,"BR896":39.85,"CK9224":124.61,"CK9127":48.62,"PC002":9.95,"GKP001C":18.18,"PK305X":49.95,"EG3136":5.93,"PL061":3.75,"PL121":3.75,"PL202":6.79,"PL189":3.34,"PL018":6.65,"PL192":3.75,"PL193":3.75,"PL054":3.49,"PL063":3.38,"PL201":9.2,"PL123":3.47,"PL065":3.75,"PL071":3.75,"PL104":3.75,"PL072":3.47,"PL106":6.72,"PL186":4.96,"PL110":3.75,"PL5958":7.09,"PL026":3.75,"PL041":3.75,"PL205":12.28,"PL073":17.4,"PL6799":7.09,"AF1012A":22.95,"AF4134W":14.13,"AF4119W":14.36,"AF1012W":15.21,"AF8517W":16.95,"AF4134":27.3,"AF4119":24.63,"AF4142W":13.18,"AF1011A":22.95,"AF1003A":22.92,"AF8520":33.3,"AF8503W":15.25,"HFO198":5.48,"HFO113":2.3,"HFO152":4.85,"HFO114":3.87,"HFO303":5.1,"HFO204":5.1,"OF007":2.99,"HFO111":2.9,"HFO199":5.48,"HFO117":3.53,"OF005":3.07,"HFO128":5.39,"HFO116":2.54,"HFO129":5.5,"HFO138":5.08,"HFO621":5.57,"OF004":5.3,"OF017":3.71,"OF606":4.89,"OF204":4.98,"HFO142":4.85,"OF051":4.65,"HFO132":2.33,"HFO112":2.3,"CB1096A":14.22,"CCB275":12.95,"MBYZ16HD":90.8,"ST509":87.14};
+var FREE_SHIP_MARGIN=0.30;
+function maxQty(p){return MAXQ[p.sku]||20;}
 function saleOn(){if(SALE.preview)return true;var d=new Date().toISOString().slice(0,10);return d>=SALE.start&&d<=SALE.end;}
 PRODUCTS.forEach(function(p){p.special=SPECIAL.indexOf(p.sku)>=0;p.avail=AVAIL_ONLY.indexOf(p.sku)>=0;var x=PRICES[p.sku];p.retail=x?x[0]:p.price;p.regular=x?x[1]:p.price;p.bf=x?x[2]:null;p.fromDennis=!!x;
-  Object.defineProperty(p,"price",{get:function(){return (saleOn()&&this.bf)?this.bf:this.regular;},configurable:true});});
+  Object.defineProperty(p,"price",{get:function(){var x=itemSale(this.sku);if(x)return x.price;return (saleOn()&&this.bf)?this.bf:this.regular;},configurable:true});});
+/* price per unit for a cart line: box/volume tiers; PL201 at full retail when the customer picks free shipping */
+function unitPrice(p,q){if(p.sku==="PL201"&&S.pl201full)return p.retail;var t=TIERS[p.sku],u=p.price;if(t)for(var i=0;i<t.length;i++)if(q>=t[i][0]){u=Math.min(u,t[i][1]);break;}return u;}
+function lineTotal(id,q){return Math.round(unitPrice(byId[id],q)*q*100)/100;}
+function shipEligible(p,q){var c=COST[p.sku];if(c==null)return true;var u=unitPrice(p,q);return u>0&&(u-c)/u>=FREE_SHIP_MARGIN-1e-9;}
 function priceHTML(p,big){if(p.special)return 'Special order<small>Price given at order completion</small>';var cur=p.price,was=(saleOn()&&p.bf)?p.regular:p.retail;
+  var isx=itemSale(p.sku);if(isx)return money(cur)+' <s class="was">'+money(p.regular)+'</s><small class="saletag">'+isx.name+'</small>';
   if(saleOn()&&p.bf)return money(cur)+' <s class="was">'+money(p.regular)+'</s><small class="saletag">Black Friday</small>';
   return money(cur)+(p.retail>cur+0.004?'<small>Retail <s>'+money(p.retail)+'</s></small>':'');}
 var byId={};PRODUCTS.forEach(function(p){byId[p.id]=p;});
@@ -926,6 +947,11 @@ function catName(c){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===c)return CATS[
 function vehShort(id){for(var i=0;i<VEH.length;i++)if(VEH[i].id===id)return VEH[i].short||VEH[i].label;return id;}
 
 function money(n){return "$"+n.toFixed(2);}
+function dealNote(p){var t=TIERS[p.sku],a=[];if(BOX[p.sku])a.push("Sold singly or "+BOX[p.sku]+" to a box");
+  if(t)t.slice().reverse().forEach(function(x){a.push(x[0]+"+ in one order: "+money(x[1])+" each");});
+  if(p.sku==="PL201")a.push("or "+money(p.retail)+" each with free shipping on orders over $200");
+  if(MAXQ[p.sku])a.push("Limit "+MAXQ[p.sku]+" per customer order");
+  return a.length?'<p class="note" style="margin:4px 0 0">'+a.join(" · ")+'</p>':'';}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 
 /* ---------- state ---------- */
@@ -1123,10 +1149,10 @@ function openProduct(id){
    '<div class="pcat">'+esc(catName(p.cat))+'</div><h2>'+esc(p.name)+'</h2>'+fitBadge(p,true)+
    '<p>'+esc(p.desc)+'</p><div class="kv"><div><b>Brand:</b> '+esc(p.brand)+'</div><div><b>Part #:</b> '+esc(p.sku)+'</div><div><b>Listed for:</b> '+esc(listed)+'</div><div><b>Availability:</b> confirmed when the order is placed.</div><div><b>Fitment:</b> supplier listing. The shop confirms it fits your machine before ordering.</div></div>'+
    '<div class="price" style="font-size:26px;margin:10px 0">'+priceHTML(p,true)+'</div>'+
-   '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="qty"><button id="mq-" aria-label="Less">−</button><span id="mq">1</span><button id="mq+" aria-label="More">+</button></div><button class="btn btn-primary" id="mAdd">'+(p.special?"Request special order":p.avail?"Check availability":"Add to cart")+'</button></div>'+(p.special?'<p class="note" style="margin-top:8px">Special order. Send a request and the shop will give you the price when the order is completed.</p>':p.avail?'<p class="note" style="margin-top:8px">Stock on this part is limited. Send a request and the shop will email you with availability before you order.</p>':'')+'</div></div>';
+   dealNote(p)+'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="qty"><button id="mq-" aria-label="Less">−</button><span id="mq">1</span><button id="mq+" aria-label="More">+</button></div><button class="btn btn-primary" id="mAdd">'+(p.special?"Request special order":p.avail?"Check availability":"Add to cart")+'</button></div>'+(p.special?'<p class="note" style="margin-top:8px">Special order. Send a request and the shop will give you the price when the order is completed.</p>':p.avail?'<p class="note" style="margin-top:8px">Stock on this part is limited. Send a request and the shop will email you with availability before you order.</p>':'')+'</div></div>';
   var q=1;
   document.getElementById("mq-").onclick=function(){q=Math.max(1,q-1);$("#mq").textContent=q;};
-  document.getElementById("mq+").onclick=function(){q=Math.min(20,q+1);$("#mq").textContent=q;};
+  document.getElementById("mq+").onclick=function(){q=Math.min(maxQty(p),q+1);$("#mq").textContent=q;};
   $("#mAdd").onclick=function(){addToCart(id,q);closeAll();};
   $("#pModal").classList.add("on");$("#scrim").classList.add("on");
 }
@@ -1134,13 +1160,18 @@ $("#pModal").addEventListener("click",function(e){if(e.target===this)closeAll();
 
 /* ---------- cart ---------- */
 function cartCount(){var n=0;for(var k in S.cart)n+=S.cart[k];return n;}
-function subtotal(){var s=0;for(var k in S.cart)s+=byId[k].price*S.cart[k];return Math.round(s*100)/100;}
-function addToCart(id,q){if(byId[id]&&byId[id].avail){askAvail(byId[id]);return;}track("add_to_cart",{currency:"USD",value:byId[id].price*q,items:[{item_id:byId[id].sku,item_name:byId[id].name,quantity:q}]});S.cart[id]=Math.min(20,(S.cart[id]||0)+q);persist();updateCart();if($("#v-shop").classList.contains("on"))renderShop();toast("Added to cart: "+byId[id].name);}
-function setQty(id,q){if(q<=0)delete S.cart[id];else S.cart[id]=Math.min(20,q);persist();updateCart();if($("#v-shop").classList.contains("on"))renderShop();if($("#v-checkout").classList.contains("on")){if(cartCount()===0){closeAll();location.hash="#shop";}else renderSummary();}}
+function subtotal(){var s=0;for(var k in S.cart)s+=lineTotal(k,S.cart[k]);return Math.round(s*100)/100;}
+function shipSubtotal(){var s=0;for(var k in S.cart)if(shipEligible(byId[k],S.cart[k]))s+=lineTotal(k,S.cart[k]);return Math.round(s*100)/100;}
+function addToCart(id,q){if(byId[id]&&byId[id].avail){askAvail(byId[id]);return;}track("add_to_cart",{currency:"USD",value:byId[id].price*q,items:[{item_id:byId[id].sku,item_name:byId[id].name,quantity:q}]});var mq=maxQty(byId[id]);if((S.cart[id]||0)+q>mq)toast("Limit "+mq+" per order on "+byId[id].sku);S.cart[id]=Math.min(mq,(S.cart[id]||0)+q);persist();updateCart();if($("#v-shop").classList.contains("on"))renderShop();toast("Added to cart: "+byId[id].name);}
+document.addEventListener("change",function(e){if(e.target.matches&&e.target.matches("[data-pl201]")){S.pl201full=e.target.checked;updateCart();if($("#v-checkout").classList.contains("on"))renderSummary();}});
+function setQty(id,q){if(q>maxQty(byId[id]))toast("Limit "+maxQty(byId[id])+" per order on "+byId[id].sku);if(q<=0)delete S.cart[id];else S.cart[id]=Math.min(maxQty(byId[id]),q);persist();updateCart();if($("#v-shop").classList.contains("on"))renderShop();if($("#v-checkout").classList.contains("on")){if(cartCount()===0){closeAll();location.hash="#shop";}else renderSummary();}}
 function lineHTML(id,editable){var p=byId[id],q=S.cart[id];
   return '<div class="line"><div class="thumb">'+pic(p)+'</div><div><div class="nm">'+esc(p.name)+'</div><div class="sku">'+p.sku+(editable?'':' · Qty '+q)+'</div>'+
    (editable?'<div><span class="qty"><button data-dec="'+id+'" aria-label="Decrease">−</button><span>'+q+'</span><button data-inc="'+id+'" aria-label="Increase">+</button></span><button class="rm" data-rm="'+id+'">Remove</button></div>':'')+
-   '</div><div class="lp">'+money(p.price*q)+'</div></div>';}
+   (unitPrice(p,q)<p.price-0.004?'<div class="sku" style="color:#17653a">'+money(unitPrice(p,q))+' each (box / volume price)</div>':'')+
+   (editable&&p.sku==="PL201"?'<label class="sku" style="display:block;margin-top:4px"><input type="checkbox" data-pl201 '+(S.pl201full?'checked':'')+'> Pay '+money(p.retail)+' each so these plugs count toward free shipping</label>':'')+
+   (editable&&!shipEligible(p,q)?'<div class="sku">Not included in free shipping</div>':'')+
+   '</div><div class="lp">'+money(lineTotal(id,q))+'</div></div>';}
 function updateCart(){
   $("#cartCount").textContent=cartCount();
   var ids=Object.keys(S.cart);
@@ -1152,12 +1183,13 @@ function updateCart(){
 }
 var PROMO={ship:200,gift:250,giftName:"Uni Foam Filter Oil (free gift)",giftValue:13.95};
 function heavyInCart(){return Object.keys(S.cart).some(function(id){return byId[id].heavy;});}
-function freeShip(){return subtotal()>=PROMO.ship;}
+function freeShip(){return shipSubtotal()>=PROMO.ship;}
 function giftOn(){return subtotal()>=PROMO.gift;}
 function promoHTML(){var sub=subtotal(),h="";
-  if(sub<PROMO.ship)h+='<div class="promo-line todo">Add '+money(PROMO.ship-sub)+' more for <b>free shipping</b> (items under 10 lb).</div>';
+  var ss=shipSubtotal();
+  if(ss<PROMO.ship)h+='<div class="promo-line todo">Add '+money(PROMO.ship-ss)+' more of eligible items for <b>free shipping</b> (select items under 10 lb).</div>';
   else h+='<div class="promo-line'+(heavyInCart()?' todo':'')+'">'+(heavyInCart()?'Free shipping applies only when every item is under 10 lb, so this order ships at the regular rate.':'✓ Free Regular shipping unlocked.')+'</div>';
-  if(sub>=PROMO.ship&&sub<PROMO.gift)h+='<div class="promo-line todo">Add '+money(PROMO.gift-sub)+' more for a <b>free bottle of foam filter oil</b> ($13.95 value).</div>';
+  if(ss>=PROMO.ship&&sub<PROMO.gift)h+='<div class="promo-line todo">Add '+money(PROMO.gift-sub)+' more for a <b>free bottle of foam filter oil</b> ($13.95 value).</div>';
   if(sub>=PROMO.gift)h+='<div class="promo-line">✓ Free foam filter oil added ($13.95 value).</div>';
   return h;}
 function openCart(){$("#drawer").classList.add("on");$("#scrim").classList.add("on");}
@@ -1306,7 +1338,7 @@ function placeOrder(){
 function renderConf(){
   var o=S.lastOrder,c=o.co,cust=o.mode==="customer";
   var tag=cust?"[ADB-PARTS-ORDER]":"[ADB-SHOP-ORDER]";
-  var items=Object.keys(o.items).map(function(id){var p=byId[id];return '<div class="line"><div class="thumb">'+pic(p)+'</div><div><div class="nm">'+esc(p.name)+'</div><div class="sku">'+p.sku+' · Qty '+o.items[id]+'</div></div><div class="lp">'+money(p.price*o.items[id])+'</div></div>';}).join("");
+  var items=Object.keys(o.items).map(function(id){var p=byId[id];return '<div class="line"><div class="thumb">'+pic(p)+'</div><div><div class="nm">'+esc(p.name)+'</div><div class="sku">'+p.sku+' · Qty '+o.items[id]+'</div></div><div class="lp">'+money(lineTotal(id,o.items[id]))+'</div></div>';}).join("");
   $("#confBox").innerHTML='<div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>'+
    '<h1 style="font-size:36px">'+(cust?"Order received. Thank you!":"Shop order submitted")+'</h1>'+
    '<div class="ordno">Order '+o.no+'</div>'+
@@ -1341,7 +1373,7 @@ $("#resetBtn").onclick=function(){S.cart={};S.co={};S.step=1;S.lastOrder=null;S.
 
 /* ---------- email ---------- */
 function o_cust(o){return o.mode==="customer";}
-function itemsArr(o){var a=Object.keys(o.items).map(function(id){var p=byId[id];return {name:p.name,sku:p.sku,qty:o.items[id],price:p.price,fit:(p.fit==="u"?"Universal / multi-fit":fitText(p))+(p.heavy?" · over 10 lb":"")};});if(o.gift)a.push({name:PROMO.giftName,sku:"UFF100",qty:1,price:0,fit:"Promo: orders over $250"});if(o.ship)a.push({name:"Shipping: "+o.ship.speed,sku:"SHIPPING",qty:1,price:o.ship.cost,fit:o.ship.cost?"Shipping":"Free shipping"});return a;}
+function itemsArr(o){var a=Object.keys(o.items).map(function(id){var p=byId[id];return {name:p.name,sku:p.sku,qty:o.items[id],price:unitPrice(p,o.items[id]),fit:(p.fit==="u"?"Universal / multi-fit":fitText(p))+(p.heavy?" · over 10 lb":"")};});if(o.gift)a.push({name:PROMO.giftName,sku:"UFF100",qty:1,price:0,fit:"Promo: orders over $250"});if(o.ship)a.push({name:"Shipping: "+o.ship.speed,sku:"SHIPPING",qty:1,price:o.ship.cost,fit:o.ship.cost?"Shipping":"Free shipping"});return a;}
 function shipToText(o){var c=o.co;return o.dest==="pickup"?"Avondale Dirt Bike & ATV (shop install)\n11346 W. Buchanan St\nAvondale, AZ 85323\nPackage reference: "+c.name:[c.name,c.addr,c.city+", "+c.state+" "+c.zip].join("\n");}
 function receiptPayload(o){var c=o.co;return {type:"receipt",to:c.email,orderNo:o.no,date:o.date,name:c.name,shipMode:o.dest,pickupOpt:c.pickupOpt||"",ownFit:!!o.ownFit,freeShip:!!o.freeShip,gift:!!o.gift,
   shipTo:shipToText(o),vehicle:c.ymm||"",vin:c.vin||"",notes:c.notes||"",phone:c.phone||"",items:itemsArr(o),total:o.total,
@@ -1431,7 +1463,7 @@ var POLICY_TAG='';
 var SHOP_ADDR="Avondale Dirt Bike & ATV, 11346 W. Buchanan St, Avondale, AZ 85323";
 var FAQ=[
  {k:["how long","window","days","deadline","time limit"],a:"You have <b>30 days from the date of purchase</b> to return a part. Your refund is issued once the part is back in the shop's hands, within 30 days of purchase."},
- {k:["refund","money back","credit","restocking","fee"],a:"Refunds go back to your original payment method once the returned part is in the shop's hands, within 30 days of purchase. A <b>50% restocking fee</b> applies to all returnable items, and you pay return shipping. The part must come back undamaged."},
+ {k:["refund","money back","credit","restocking","fee"],a:"Refunds go back to your original payment method once the returned part is in the shop's hands, within 30 days of purchase. A <b>50% restocking fee</b> applies to all returnable items (<b>75%</b> if the return arrives damaged in transit because it wasn't packed well), and you pay return shipping. The part must come back undamaged."},
  {k:["label","return shipping","who pays","shipping cost","postage"],a:"You pay return shipping to the shop: "+SHOP_ADDR+"."},
  {k:["installed","used","mounted","ridden"],a:"Parts can't be returned once they've been installed."},
  {k:["electrical","stator","coil","battery","cdi","regulator","switch","sensor","computer"],a:"Electrical components can't be returned. That includes switches, sensors, computers and ignition coils."},
@@ -1465,7 +1497,7 @@ function menu(intro){CH.ctx=null;
 function lastOrderQR(){var cs=S.orders.filter(o_cust).slice(-1);return cs.length?[[cs[0].no,function(){handleOrderNo(cs[0].no);}]]:null;}
 function answer(key){for(var i=0;i<FAQ.length;i++){if(FAQ[i].k.indexOf(key)>=0){bot(FAQ[i].a,[["Start a return",startReturn],["Main menu",function(){menu();}]]);return;}}}
 function showPolicy(){
-  bot("Here's how returns work:<ul><li>No returns on <b>electrical components</b> (switches, sensors, computers, ignition coils)</li><li>A <b>50% restocking fee</b> applies to all returnable items</li><li>The part must come back <b>undamaged</b>. Email photos of it to the shop before you ship</li><li>Ship it <b>insured</b>. You pay return shipping and the insurance</li><li>Defective parts can't be returned, except parts with a lifetime guarantee (like Quantum fuel pumps)</li><li>Return within <b>30 days of the purchase date</b></li><li>Your refund is issued once the part is in the shop's hands, within 30 days of purchase</li><li><b>No returns once installed</b></li></ul>",
+  bot("Here's how returns work:<ul><li>No returns on <b>electrical components</b> (switches, sensors, computers, ignition coils)</li><li>A <b>50% restocking fee</b> applies to all returnable items</li><li>If a return arrives <b>damaged in transit</b> because it wasn't packed well, a <b>75% restocking fee</b> applies. Email photos of the part and of the shipping box before you ship</li><li>The part must come back <b>undamaged</b>. Email photos of it to the shop before you ship</li><li>Ship it <b>insured</b>. You pay return shipping and the insurance</li><li>Defective parts can't be returned, except parts with a lifetime guarantee (like Quantum fuel pumps)</li><li>Return within <b>30 days of the purchase date</b></li><li>Your refund is issued once the part is in the shop's hands, within 30 days of purchase</li><li><b>No returns once installed</b></li></ul>",
    [["Start a return",startReturn],["Main menu",function(){menu();}]]);
 }
 function startReturn(){CH={state:"order",ord:null,sel:{},reason:"",cond:"",photo:false};
@@ -1518,7 +1550,7 @@ function submitReturn(freeLabel,review,reasonTxt){
   var o=CH.ord,rma="ADB-RMA-"+Math.floor(10000+Math.random()*90000);CH.state="idle";
   var parts=Object.keys(CH.sel).filter(function(k){return CH.sel[k];}).map(function(id){return {name:byId[id].name,sku:byId[id].sku,qty:o.items[id]};});
   var steps=review?["Dennis reviews your request and photo himself. Expect an email from us with the result.","<b>Don't ship anything yet.</b> If he needs the part back, he will tell you how to send it.","Keep the part and its packaging until you hear from us."]
-   :["Email photos of the undamaged part and its packaging to Parts@Avondaledirtbikeatv.com, quoting <b>"+rma+"</b>.","Pack the part in its original packaging and write <b>"+rma+"</b> on a slip inside the box.","Ship it insured to "+SHOP_ADDR+". You pay return shipping and the insurance.","Send it within 30 days of the purchase date.","Your refund, minus the 50% restocking fee, is issued once the part arrives undamaged, within 30 days of purchase."];
+   :["Email photos of the undamaged part and its packaging to Parts@Avondaledirtbikeatv.com, quoting <b>"+rma+"</b>.","Pack the part well in its original packaging and write <b>"+rma+"</b> on a slip inside the box. Email photos of the part and the shipping box before you ship: a 75% restocking fee applies if the return arrives damaged in transit.","Ship it insured to "+SHOP_ADDR+". You pay return shipping and the insurance.","Send it within 30 days of the purchase date.","Your refund, minus the 50% restocking fee, is issued once the part arrives undamaged, within 30 days of purchase."];
   var instructionsHTML="<ol>"+steps.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>";
   bot("Your return request is in. Your return number is:<div class=\"rma\">"+rma+"</div>Next steps:"+instructionsHTML+POLICY_TAG,null,function(){
     var payload={to:o.co.email,name:o.co.name,phone:o.co.phone||"",vehicle:o.co.ymm||"",photo:CH.photo,orderNo:o.no,rma:rma,reason:reasonTxt,freeLabel:freeLabel,review:review,items:parts,steps:steps.map(function(x){return x.replace(/<[^>]+>/g,"");})};
